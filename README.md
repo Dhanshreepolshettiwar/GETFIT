@@ -135,13 +135,15 @@ This repository includes a ready-to-use `render.yaml` Blueprint:
 2. In the **Render Dashboard**, click **New +** -> **Blueprint** (or create a **PostgreSQL** database + **Web Service** manually).
 3. If configuring manually:
    - **Build Command:** `npm run install:all && npm run build`
-   - **Start Command:** `npm run db:migrate && npm run db:seed && npm start`
+   - **Start Command:** `npm start` (automatically applies pending PostgreSQL migrations and seeds reference foods/exercises on boot)
    - **Health Check Path:** `/api/health`
    - **Environment Variables:**
      - `NODE_ENV=production`
-     - `DATABASE_URL` = Internal Database URL from your Render PostgreSQL instance
+     - `DATABASE_URL` = Internal Database URL from your Render PostgreSQL instance (or any external PostgreSQL like Neon/Supabase)
      - `DATABASE_SSL=true`
      - `SESSION_SECRET` = strong random string (Render can auto-generate)
      - `ALLOW_PUBLIC_REGISTRATION=false`
      - `SESSION_TTL_DAYS=30`
 4. Open your deployed Render URL and create your owner account on first visit (or set `OWNER_EMAIL` + `OWNER_PASSWORD` env vars for automatic owner creation).
+
+> **Note on Data Retention:** All production user data lives in PostgreSQL (`DATABASE_URL`), never on the Render web server's ephemeral disk. On Render's Free PostgreSQL tier, databases expire 30 days after creation (with a 14-day grace period to upgrade). For permanent free cloud storage, you can point `DATABASE_URL` to a non-expiring free PostgreSQL host or upgrade the database plan.
