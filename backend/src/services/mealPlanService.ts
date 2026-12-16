@@ -1,4 +1,4 @@
-import { query, withTransaction } from '../db/pool';
+import { DbClient, query, withTransaction } from '../db/pool';
 import { AppError } from '../middleware/errorHandler';
 import { normalizeDateValue } from '../utils/date';
 import { calculateWeeklyPlanSummary } from '../utils/nutrition';
@@ -511,11 +511,16 @@ export interface PlanItemInput {
   is_estimated?: boolean;
 }
 
-async function resolvePlanItemPayload(userId: string, input: PlanItemInput) {
+async function resolvePlanItemPayload(
+  userId: string,
+  input: PlanItemInput,
+  db?: DbClient
+) {
   const ref = await resolveFoodReference(
     userId,
     input.food_id,
-    input.custom_food_id
+    input.custom_food_id,
+    db
   );
   if (ref) {
     const macros =
@@ -608,7 +613,7 @@ export async function addPlannedMeal(
 
     if (input.items && input.items.length > 0) {
       for (let i = 0; i < input.items.length; i++) {
-        const resolved = await resolvePlanItemPayload(userId, input.items[i]);
+        const resolved = await resolvePlanItemPayload(userId, input.items[i], tx);
         await tx.query(
           `INSERT INTO planned_food_items (
             planned_meal_id, user_id, food_id, custom_food_id, food_name,
@@ -1336,7 +1341,7 @@ export async function replacePlannedMeal(
     );
 
     for (let i = 0; i < replacement.items.length; i++) {
-      const resolved = await resolvePlanItemPayload(userId, replacement.items[i]);
+      const resolved = await resolvePlanItemPayload(userId, replacement.items[i], tx);
       await tx.query(
         `INSERT INTO planned_food_items (
           planned_meal_id, user_id, food_id, custom_food_id, food_name,

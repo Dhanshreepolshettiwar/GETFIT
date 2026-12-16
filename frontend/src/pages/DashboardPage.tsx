@@ -278,7 +278,7 @@ export function DashboardPage() {
 
       {/* Top Hero Row: Calorie & Protein Rings + Macro Bars */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <Card className="lg:col-span-5 flex flex-col justify-between">
+        <Card className="lg:col-span-6 xl:col-span-5 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-base font-semibold text-[#1D2420]">
@@ -291,19 +291,19 @@ export function DashboardPage() {
             </div>
             <Link
               to="/food"
-              className="text-xs font-medium text-[#3D6B57] hover:underline flex items-center gap-1"
+              className="text-xs font-medium text-[#3D6B57] hover:underline flex items-center gap-1 shrink-0"
             >
               Food log <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="flex items-center justify-around gap-4 py-2">
+          <div className="flex flex-wrap items-center justify-evenly gap-3 py-2">
             <div className="flex flex-col items-center">
               <ProgressRing
                 value={data.nutrition.calories_consumed}
                 max={data.nutrition.calories_target}
-                size={124}
-                strokeWidth={10}
+                size={112}
+                strokeWidth={9}
                 color="#3D6B57"
                 centerLabel={`${data.nutrition.calories_consumed}`}
                 centerSub={remainingLabel}
@@ -317,8 +317,8 @@ export function DashboardPage() {
               <ProgressRing
                 value={data.nutrition.protein_g}
                 max={data.nutrition.protein_target_g}
-                size={124}
-                strokeWidth={10}
+                size={112}
+                strokeWidth={9}
                 color="#5B8C75"
                 centerLabel={`${data.nutrition.protein_g.toFixed(0)}g`}
                 centerSub={`of ${data.nutrition.protein_target_g}g`}
@@ -357,8 +357,8 @@ export function DashboardPage() {
           </div>
         </Card>
 
-        <Card className="lg:col-span-7 flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-4">
+        <Card className="lg:col-span-6 xl:col-span-7 flex flex-col gap-5">
+          <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-[#1D2420]">
               Daily Macros & Hydration
             </h2>
