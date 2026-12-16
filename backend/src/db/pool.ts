@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
 import { env } from '../config/env';
 
@@ -13,15 +14,16 @@ let pgPool: Pool | null = null;
 let pgliteInstance: any | null = null;
 let pgliteInitPromise: Promise<any> | null = null;
 let pgliteMutex: Promise<void> = Promise.resolve();
+const pgliteLockContext = new AsyncLocalStorage<boolean>();
 
 function isPgMode(): boolean {
-  return Boolean(env.databaseUrl);
+  return Boolean((process.env.DATABASE_URL || env.databaseUrl).trim());
 }
 
 function getPgPool(): Pool {
   if (!pgPool) {
     pgPool = new Pool({
-      connectionString: env.databaseUrl,
+      connectionString: process.env.DATABASE_URL || env.databaseUrl,
       ssl: env.databaseSsl ? { rejectUnauthorized: false } : undefined,
       max: 10,
     });
@@ -30,7 +32,7 @@ function getPgPool(): Pool {
 }
 
 async function getPglite(): Promise<any> {
-  if (env.isProduction && !env.databaseUrl) {
+  if (env.isProduction && !isPgMode()) {
     throw new Error(
       'DATABASE_URL is required in production. Connect a PostgreSQL database (e.g. Render PostgreSQL).'
     );
@@ -40,9 +42,10 @@ async function getPglite(): Promise<any> {
   }
   if (!pgliteInitPromise) {
     pgliteInitPromise = (async () => {
-      fs.mkdirSync(env.pgliteDir, { recursive: true });
+      const dataDir = process.env.PGLITE_DATA_DIR || env.pgliteDir;
+      fs.mkdirSync(dataDir, { recursive: true });
       const { PGlite } = await import('@electric-sql/pglite');
-      pgliteInstance = new PGlite(env.pgliteDir);
+      pgliteInstance = new PGlite(dataDir);
       await pgliteInstance.waitReady;
       return pgliteInstance;
     })();
@@ -51,7 +54,13 @@ async function getPglite(): Promise<any> {
 }
 
 function withPgliteLock<T>(fn: () => Promise<T>): Promise<T> {
-  const run = pgliteMutex.then(fn, fn);
+  if (pgliteLockContext.getStore()) {
+    return fn();
+  }
+  const run = pgliteMutex.then(
+    () => pgliteLockContext.run(true, fn),
+    () => pgliteLockContext.run(true, fn)
+  );
   pgliteMutex = run.then(
     () => undefined,
     () => undefined

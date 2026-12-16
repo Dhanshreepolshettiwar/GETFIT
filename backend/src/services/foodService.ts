@@ -1,4 +1,4 @@
-import { query, withTransaction } from '../db/pool';
+import { DbClient, query, withTransaction } from '../db/pool';
 import { AppError } from '../middleware/errorHandler';
 import { getIsoDayOfWeek, normalizeDateValue } from '../utils/date';
 import {
@@ -165,10 +165,11 @@ export async function listFoods(
 export async function resolveFoodReference(
   userId: string,
   foodId?: string | null,
-  customFoodId?: string | null
+  customFoodId?: string | null,
+  db: DbClient = { query }
 ) {
   if (customFoodId) {
-    const res = await query(
+    const res = await db.query(
       'SELECT * FROM custom_foods WHERE id = $1 AND user_id = $2',
       [customFoodId, userId]
     );
@@ -197,7 +198,7 @@ export async function resolveFoodReference(
     };
   }
   if (foodId) {
-    const res = await query('SELECT * FROM foods WHERE id = $1', [foodId]);
+    const res = await db.query('SELECT * FROM foods WHERE id = $1', [foodId]);
     if (res.rows.length === 0) {
       throw new AppError(404, 'Food not found', 'NOT_FOUND');
     }
