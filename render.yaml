@@ -10,7 +10,7 @@ services:
     runtime: node
     plan: free
     buildCommand: npm run install:all && npm run build
-    startCommand: npm run db:migrate && npm run db:seed && npm start
+    startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
