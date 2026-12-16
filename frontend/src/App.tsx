@@ -5,6 +5,8 @@ import { PageLoader } from './components/ui';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { FoodTrackerPage } from './pages/FoodTrackerPage';
+import { WeeklyMealPlannerPage } from './pages/WeeklyMealPlannerPage';
+import { GroceryListPage } from './pages/GroceryListPage';
 
 function ComingSoon({ title }: { title: string }) {
   return (
@@ -38,11 +40,8 @@ export default function App() {
       <Route element={<AppShell />}>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/food" element={<FoodTrackerPage />} />
-        <Route
-          path="/meal-planner"
-          element={<ComingSoon title="My Weekly Meal Planner" />}
-        />
-        <Route path="/groceries" element={<ComingSoon title="Grocery List" />} />
+        <Route path="/meal-planner" element={<WeeklyMealPlannerPage />} />
+        <Route path="/groceries" element={<GroceryListPage />} />
         <Route path="/water" element={<ComingSoon title="Water Tracker" />} />
         <Route
           path="/workouts"
