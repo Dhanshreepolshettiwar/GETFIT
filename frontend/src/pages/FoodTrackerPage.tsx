@@ -336,10 +336,10 @@ export function FoodTrackerPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1D2420]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#291A21]">
             Food & Nutrition Tracker
           </h1>
-          <p className="text-sm text-[#6A766F]">
+          <p className="text-sm text-[#7D5E6D]">
             Track actual intake in grams (raw or cooked), separate from your
             weekly meal plan.
           </p>
@@ -349,7 +349,7 @@ export function FoodTrackerPage() {
             type="date"
             value={date}
             onChange={(e) => e.target.value && setDate(e.target.value)}
-            className="rounded-xl border border-[#DCE0D6] bg-white px-3 py-2 text-xs font-medium"
+            className="rounded-xl border border-[#E9D2DB] bg-white px-3 py-2 text-xs font-medium"
           />
           <Button
             variant="outline"
@@ -408,10 +408,10 @@ export function FoodTrackerPage() {
           },
         ].map((m) => (
           <Card key={m.label} className="p-4">
-            <p className="text-xs font-medium text-[#6A766F]">{m.label}</p>
-            <p className="mt-1 text-lg font-bold text-[#1D2420] tabular-nums">
+            <p className="text-xs font-medium text-[#7D5E6D]">{m.label}</p>
+            <p className="mt-1 text-lg font-bold text-[#291A21] tabular-nums">
               {m.val}{' '}
-              <span className="text-xs font-normal text-[#7D8982]">
+              <span className="text-xs font-normal text-[#967986]">
                 / {m.target} {m.unit}
               </span>
             </p>
@@ -423,7 +423,7 @@ export function FoodTrackerPage() {
       </div>
 
       {/* Tabs */}
-      <div className="inline-flex rounded-xl bg-[#E9ECE4] p-1">
+      <div className="inline-flex rounded-xl bg-[#F5E6EC] p-1">
         {[
           { id: 'log', label: `Daily Log (${logs.length})` },
           { id: 'database', label: `Food Database (${foods.length})` },
@@ -435,8 +435,8 @@ export function FoodTrackerPage() {
             onClick={() => setTab(t.id as any)}
             className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
               tab === t.id
-                ? 'bg-white text-[#1D2420] shadow-xs'
-                : 'text-[#5A655E] hover:text-[#1D2420]'
+                ? 'bg-white text-[#291A21] shadow-xs'
+                : 'text-[#6E5260] hover:text-[#291A21]'
             }`}
           >
             {t.label}
@@ -459,12 +459,12 @@ export function FoodTrackerPage() {
 
               return (
                 <Card key={slot}>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EEF0EA]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F5E8ED]">
                     <div>
-                      <h2 className="text-base font-semibold text-[#1D2420]">
+                      <h2 className="text-base font-semibold text-[#291A21]">
                         {MEAL_TYPE_LABELS[slot]}
                       </h2>
-                      <p className="text-xs text-[#6A766F] tabular-nums">
+                      <p className="text-xs text-[#7D5E6D] tabular-nums">
                         {slotCals} kcal • {slotProt} g protein
                       </p>
                     </div>
@@ -498,12 +498,12 @@ export function FoodTrackerPage() {
                   </div>
 
                   {slotLogs.length === 0 ? (
-                    <p className="py-4 text-sm text-[#86928B]">
+                    <p className="py-4 text-sm text-[#9E828E]">
                       Nothing logged for {MEAL_TYPE_LABELS[slot].toLowerCase()}{' '}
                       yet.
                     </p>
                   ) : (
-                    <div className="divide-y divide-[#F0F2EC]">
+                    <div className="divide-y divide-[#F6E9EE]">
                       {slotLogs.map((entry) => (
                         <div
                           key={entry.id}
@@ -511,7 +511,7 @@ export function FoodTrackerPage() {
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-medium text-sm text-[#1D2420]">
+                              <span className="font-medium text-sm text-[#291A21]">
                                 {entry.food_name}
                               </span>
                               <Badge tone="neutral">
@@ -521,7 +521,7 @@ export function FoodTrackerPage() {
                                 <Badge tone="amber">Estimated</Badge>
                               )}
                             </div>
-                            <p className="text-xs text-[#6A766F] tabular-nums mt-0.5">
+                            <p className="text-xs text-[#7D5E6D] tabular-nums mt-0.5">
                               {entry.calories} kcal • {entry.protein_g}g P •{' '}
                               {entry.carbs_g}g C • {entry.fat_g}g F •{' '}
                               {entry.fibre_g}g Fib
@@ -530,7 +530,7 @@ export function FoodTrackerPage() {
                                 : ''}
                             </p>
                             {entry.notes && (
-                              <p className="text-xs text-[#7D8982] italic mt-0.5">
+                              <p className="text-xs text-[#967986] italic mt-0.5">
                                 {entry.notes}
                               </p>
                             )}
@@ -539,7 +539,7 @@ export function FoodTrackerPage() {
                             <button
                               type="button"
                               onClick={() => openEditLog(entry)}
-                              className="rounded-lg p-1.5 text-[#5A655E] hover:bg-[#EFF2EB] cursor-pointer"
+                              className="rounded-lg p-1.5 text-[#6E5260] hover:bg-[#F9EDF1] cursor-pointer"
                               title="Edit entry"
                             >
                               <Edit3 className="h-4 w-4" />
@@ -547,7 +547,7 @@ export function FoodTrackerPage() {
                             <button
                               type="button"
                               onClick={() => handleDeleteLog(entry)}
-                              className="rounded-lg p-1.5 text-[#5A655E] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                              className="rounded-lg p-1.5 text-[#6E5260] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                               title="Delete entry"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -565,65 +565,65 @@ export function FoodTrackerPage() {
           {/* Planned vs Actual Sidebar */}
           <div className="lg:col-span-4 space-y-4">
             <Card>
-              <h2 className="text-base font-semibold text-[#1D2420]">
+              <h2 className="text-base font-semibold text-[#291A21]">
                 Planned vs Actual Today
               </h2>
-              <p className="text-xs text-[#6A766F] mt-0.5">
+              <p className="text-xs text-[#7D5E6D] mt-0.5">
                 Logging actual food never overwrites your weekly meal plan.
               </p>
 
               {plannedVsActual?.active_plan ? (
                 <div className="mt-4 space-y-4">
-                  <div className="rounded-xl bg-[#F4F7F3] p-3.5 text-xs space-y-1.5">
+                  <div className="rounded-xl bg-[#FCF2F5] p-3.5 text-xs space-y-1.5">
                     <div className="flex justify-between">
-                      <span className="text-[#5A655E]">Planned Calories</span>
+                      <span className="text-[#6E5260]">Planned Calories</span>
                       <span className="font-semibold tabular-nums">
                         {Math.round(plannedVsActual.planned_totals.calories)} kcal
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#5A655E]">Actual Logged</span>
-                      <span className="font-semibold text-[#3D6B57] tabular-nums">
+                      <span className="text-[#6E5260]">Actual Logged</span>
+                      <span className="font-semibold text-[#BE4B76] tabular-nums">
                         {Math.round(plannedVsActual.actual_totals.calories)} kcal
                       </span>
                     </div>
-                    <div className="flex justify-between pt-1 border-t border-[#E3E7DE]">
-                      <span className="text-[#5A655E]">Planned Protein</span>
+                    <div className="flex justify-between pt-1 border-t border-[#EEDCE3]">
+                      <span className="text-[#6E5260]">Planned Protein</span>
                       <span className="font-semibold tabular-nums">
                         {plannedVsActual.planned_totals.protein_g.toFixed(1)} g
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#5A655E]">Actual Protein</span>
-                      <span className="font-semibold text-[#3D6B57] tabular-nums">
+                      <span className="text-[#6E5260]">Actual Protein</span>
+                      <span className="font-semibold text-[#BE4B76] tabular-nums">
                         {plannedVsActual.actual_totals.protein_g.toFixed(1)} g
                       </span>
                     </div>
                   </div>
 
                   <div className="space-y-2.5">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#5A655E]">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#6E5260]">
                       From Active Plan: {plannedVsActual.active_plan.title}
                     </p>
                     {plannedVsActual.planned_meals.length === 0 ? (
-                      <p className="text-xs text-[#7D8982]">
+                      <p className="text-xs text-[#967986]">
                         No planned meals for this day.
                       </p>
                     ) : (
                       plannedVsActual.planned_meals.map((pm) => (
                         <div
                           key={pm.id}
-                          className="rounded-xl border border-[#E3E7DE] p-3 space-y-2"
+                          className="rounded-xl border border-[#EEDCE3] p-3 space-y-2"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
                               <Badge tone="sage">
                                 {MEAL_TYPE_LABELS[pm.meal_type]}
                               </Badge>
-                              <p className="text-sm font-medium text-[#1D2420] mt-1">
+                              <p className="text-sm font-medium text-[#291A21] mt-1">
                                 {pm.meal_name}
                               </p>
-                              <p className="text-xs text-[#6A766F] tabular-nums">
+                              <p className="text-xs text-[#7D5E6D] tabular-nums">
                                 {Math.round(pm.totals.calories)} kcal •{' '}
                                 {pm.totals.protein_g.toFixed(1)}g P
                               </p>
@@ -644,7 +644,7 @@ export function FoodTrackerPage() {
                   </div>
                 </div>
               ) : (
-                <p className="mt-4 text-sm text-[#7D8982]">
+                <p className="mt-4 text-sm text-[#967986]">
                   Create an active weekly plan in Weekly Meal Planner to compare
                   planned vs actual meals here.
                 </p>
@@ -659,13 +659,13 @@ export function FoodTrackerPage() {
         <Card className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#7D8982]" />
+              <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#967986]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search besan, paneer, tofu, soya chunks, jowar roti, bhagar, roasted chana..."
-                className="w-full rounded-xl border border-[#DCE0D6] bg-white pl-10 pr-4 py-2 text-sm focus:border-[#3D6B57] focus:outline-none"
+                className="w-full rounded-xl border border-[#E9D2DB] bg-white pl-10 pr-4 py-2 text-sm focus:border-[#BE4B76] focus:outline-none"
               />
             </div>
             <Button
@@ -687,8 +687,8 @@ export function FoodTrackerPage() {
               onClick={() => setFavOnly((v) => !v)}
               className={`rounded-full px-3 py-1 text-xs font-medium border cursor-pointer ${
                 favOnly
-                  ? 'border-[#3D6B57] bg-[#E8F0EC] text-[#284D3D]'
-                  : 'border-[#DCE0D6] bg-white text-[#5A655E]'
+                  ? 'border-[#BE4B76] bg-[#FBEAF0] text-[#7C2748]'
+                  : 'border-[#E9D2DB] bg-white text-[#6E5260]'
               }`}
             >
               ★ Favorites
@@ -698,8 +698,8 @@ export function FoodTrackerPage() {
               onClick={() => setCustomOnly((v) => !v)}
               className={`rounded-full px-3 py-1 text-xs font-medium border cursor-pointer ${
                 customOnly
-                  ? 'border-[#3D6B57] bg-[#E8F0EC] text-[#284D3D]'
-                  : 'border-[#DCE0D6] bg-white text-[#5A655E]'
+                  ? 'border-[#BE4B76] bg-[#FBEAF0] text-[#7C2748]'
+                  : 'border-[#E9D2DB] bg-white text-[#6E5260]'
               }`}
             >
               Custom & Package Labels
@@ -711,8 +711,8 @@ export function FoodTrackerPage() {
                 onClick={() => setMeasureFilter(m)}
                 className={`rounded-full px-3 py-1 text-xs font-medium border cursor-pointer ${
                   measureFilter === m
-                    ? 'border-[#3D6B57] bg-[#E8F0EC] text-[#284D3D]'
-                    : 'border-[#DCE0D6] bg-white text-[#5A655E]'
+                    ? 'border-[#BE4B76] bg-[#FBEAF0] text-[#7C2748]'
+                    : 'border-[#E9D2DB] bg-white text-[#6E5260]'
                 }`}
               >
                 {m === '' ? 'All Measurements' : m === 'raw' ? 'Raw Only' : 'Cooked Only'}
@@ -720,7 +720,7 @@ export function FoodTrackerPage() {
             ))}
           </div>
 
-          <div className="divide-y divide-[#EEF0EA]">
+          <div className="divide-y divide-[#F5E8ED]">
             {filteredFoods.map((food) => (
               <div
                 key={`${food.kind}-${food.id}`}
@@ -728,7 +728,7 @@ export function FoodTrackerPage() {
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-semibold text-sm text-[#1D2420]">
+                    <span className="font-semibold text-sm text-[#291A21]">
                       {food.name}
                     </span>
                     <Badge tone="neutral">{food.measurement_type}</Badge>
@@ -741,14 +741,14 @@ export function FoodTrackerPage() {
                       <Badge tone="sage">Reference</Badge>
                     )}
                   </div>
-                  <p className="text-xs text-[#5A655E] tabular-nums">
+                  <p className="text-xs text-[#6E5260] tabular-nums">
                     Per {food.reference_grams} g: <strong>{food.calories}</strong> kcal •{' '}
                     {food.protein_g} g P • {food.carbs_g} g C • {food.fat_g} g F •{' '}
                     {food.fibre_g} g Fib
                     {food.sugar_g !== null ? ` • ${food.sugar_g} g Sugar` : ''}
                   </p>
                   {food.notes && (
-                    <p className="text-xs text-[#7D8982]">{food.notes}</p>
+                    <p className="text-xs text-[#967986]">{food.notes}</p>
                   )}
                 </div>
 
@@ -756,14 +756,14 @@ export function FoodTrackerPage() {
                   <button
                     type="button"
                     onClick={() => handleToggleFav(food)}
-                    className="rounded-lg p-2 hover:bg-[#F3F5F0] cursor-pointer"
+                    className="rounded-lg p-2 hover:bg-[#FAF0F4] cursor-pointer"
                     title="Favorite"
                   >
                     <Star
                       className={`h-4 w-4 ${
                         food.is_favorite
                           ? 'fill-amber-400 text-amber-500'
-                          : 'text-[#96A29B]'
+                          : 'text-[#AE929E]'
                       }`}
                     />
                   </button>
@@ -783,7 +783,7 @@ export function FoodTrackerPage() {
                       <button
                         type="button"
                         onClick={() => handleDeleteCustomFood(food)}
-                        className="rounded-lg p-2 text-[#6A766F] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                        className="rounded-lg p-2 text-[#7D5E6D] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                         title="Delete custom food"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -837,10 +837,10 @@ export function FoodTrackerPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <Badge tone="sage">{MEAL_TYPE_LABELS[tpl.meal_type]}</Badge>
-                      <h3 className="mt-1.5 text-base font-semibold text-[#1D2420]">
+                      <h3 className="mt-1.5 text-base font-semibold text-[#291A21]">
                         {tpl.name}
                       </h3>
-                      <p className="text-xs text-[#6A766F] tabular-nums">
+                      <p className="text-xs text-[#7D5E6D] tabular-nums">
                         {Math.round(tpl.totals.calories)} kcal •{' '}
                         {tpl.totals.protein_g.toFixed(1)} g P •{' '}
                         {tpl.totals.carbs_g.toFixed(1)} g C •{' '}
@@ -850,12 +850,12 @@ export function FoodTrackerPage() {
                     <button
                       type="button"
                       onClick={() => handleDeleteTemplate(tpl)}
-                      className="rounded-lg p-1.5 text-[#6A766F] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                      className="rounded-lg p-1.5 text-[#7D5E6D] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
-                  <ul className="space-y-1 text-xs text-[#5A655E]">
+                  <ul className="space-y-1 text-xs text-[#6E5260]">
                     {tpl.items.map((item) => (
                       <li key={item.id}>
                         • {item.food_name} — {item.quantity_g} g (

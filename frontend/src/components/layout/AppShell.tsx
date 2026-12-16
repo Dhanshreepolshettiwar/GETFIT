@@ -47,18 +47,18 @@ export function AppShell() {
     NAV_ITEMS.find((n) => n.to === location.pathname) || NAV_ITEMS[0];
 
   return (
-    <div className="min-h-screen bg-[#F6F7F3] text-[#1D2420] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#FDF6F8] text-[#291A21] flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#E3E7DE] bg-white no-print">
-        <div className="flex items-center gap-3 px-6 py-5 border-b border-[#EEF0EA]">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3D6B57] text-white shadow-sm">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#EEDCE3] bg-white no-print">
+        <div className="flex items-center gap-3 px-6 py-5 border-b border-[#F5E8ED]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#BE4B76] text-white shadow-sm">
             <Leaf className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-base font-bold tracking-tight text-[#1D2420]">
+            <p className="text-base font-bold tracking-tight text-[#291A21]">
               MyFit
             </p>
-            <p className="text-[11px] font-medium text-[#6A766F]">
+            <p className="text-[11px] font-medium text-[#7D5E6D]">
               Personal Wellness
             </p>
           </div>
@@ -75,8 +75,8 @@ export function AppShell() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#E8F0EC] text-[#274F3E]'
-                      : 'text-[#5A655E] hover:bg-[#F3F5F0] hover:text-[#1D2420]'
+                      ? 'bg-[#FBEAF0] text-[#7C2748]'
+                      : 'text-[#6E5260] hover:bg-[#FAF0F4] hover:text-[#291A21]'
                   }`
                 }
               >
@@ -87,19 +87,19 @@ export function AppShell() {
           })}
         </nav>
 
-        <div className="border-t border-[#EEF0EA] p-4">
-          <div className="flex items-center justify-between gap-2 rounded-xl bg-[#F8F9F6] px-3 py-2.5">
+        <div className="border-t border-[#F5E8ED] p-4">
+          <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FCF3F6] px-3 py-2.5">
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[#1D2420]">
+              <p className="truncate text-sm font-semibold text-[#291A21]">
                 {user?.name}
               </p>
-              <p className="truncate text-xs text-[#7D8982]">{user?.email}</p>
+              <p className="truncate text-xs text-[#967986]">{user?.email}</p>
             </div>
             <button
               type="button"
               onClick={logout}
               title="Sign out"
-              className="rounded-lg p-2 text-[#6A766F] hover:bg-white hover:text-red-600 transition-colors cursor-pointer"
+              className="rounded-lg p-2 text-[#7D5E6D] hover:bg-white hover:text-red-600 transition-colors cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -108,20 +108,20 @@ export function AppShell() {
       </aside>
 
       {/* Mobile Top Header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E3E7DE] bg-white/95 px-4 py-3 backdrop-blur-sm lg:hidden no-print">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#EEDCE3] bg-white/95 px-4 py-3 backdrop-blur-sm lg:hidden no-print">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#3D6B57] text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#BE4B76] text-white">
             <Leaf className="h-4 w-4" />
           </div>
           <div>
-            <p className="text-sm font-bold text-[#1D2420]">MyFit</p>
-            <p className="text-[11px] text-[#6A766F]">{currentItem.label}</p>
+            <p className="text-sm font-bold text-[#291A21]">MyFit</p>
+            <p className="text-[11px] text-[#7D5E6D]">{currentItem.label}</p>
           </div>
         </div>
         <button
           type="button"
           onClick={() => setMobileMenuOpen((v) => !v)}
-          className="rounded-xl border border-[#DCE0D6] p-2 text-[#3A433E] hover:bg-[#F3F5F0]"
+          className="rounded-xl border border-[#E9D2DB] p-2 text-[#4E3742] hover:bg-[#FAF0F4]"
           aria-label="Toggle navigation menu"
         >
           {mobileMenuOpen ? (
@@ -142,12 +142,12 @@ export function AppShell() {
             className="absolute right-0 top-0 bottom-0 w-72 bg-white p-4 shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#EEF0EA]">
-              <span className="font-semibold text-[#1D2420]">Navigation</span>
+            <div className="flex items-center justify-between pb-3 border-b border-[#F5E8ED]">
+              <span className="font-semibold text-[#291A21]">Navigation</span>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg p-1.5 text-[#5A655E] hover:bg-[#F3F5F0]"
+                className="rounded-lg p-1.5 text-[#6E5260] hover:bg-[#FAF0F4]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -164,8 +164,8 @@ export function AppShell() {
                     className={({ isActive }) =>
                       `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
                         isActive
-                          ? 'bg-[#E8F0EC] text-[#274F3E]'
-                          : 'text-[#5A655E] hover:bg-[#F3F5F0]'
+                          ? 'bg-[#FBEAF0] text-[#7C2748]'
+                          : 'text-[#6E5260] hover:bg-[#FAF0F4]'
                       }`
                     }
                   >
@@ -175,12 +175,12 @@ export function AppShell() {
                 );
               })}
             </nav>
-            <div className="border-t border-[#EEF0EA] pt-3">
+            <div className="border-t border-[#F5E8ED] pt-3">
               <div className="mb-2 px-2">
-                <p className="text-sm font-semibold text-[#1D2420]">
+                <p className="text-sm font-semibold text-[#291A21]">
                   {user?.name}
                 </p>
-                <p className="text-xs text-[#7D8982]">{user?.email}</p>
+                <p className="text-xs text-[#967986]">{user?.email}</p>
               </div>
               <button
                 type="button"
@@ -206,7 +206,7 @@ export function AppShell() {
       </main>
 
       {/* Mobile Compact Bottom Navigation */}
-      <nav className="fixed bottom-0 inset-x-0 z-30 flex items-center justify-around border-t border-[#E3E7DE] bg-white/95 py-1.5 backdrop-blur-sm lg:hidden no-print">
+      <nav className="fixed bottom-0 inset-x-0 z-30 flex items-center justify-around border-t border-[#EEDCE3] bg-white/95 py-1.5 backdrop-blur-sm lg:hidden no-print">
         {MOBILE_PRIMARY.map((item) => {
           const Icon = item.icon;
           return (
@@ -216,7 +216,7 @@ export function AppShell() {
               end={item.to === '/'}
               className={({ isActive }) =>
                 `flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[11px] font-medium ${
-                  isActive ? 'text-[#3D6B57]' : 'text-[#6A766F]'
+                  isActive ? 'text-[#BE4B76]' : 'text-[#7D5E6D]'
                 }`
               }
             >
@@ -228,7 +228,7 @@ export function AppShell() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}
-          className="flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[11px] font-medium text-[#6A766F]"
+          className="flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[11px] font-medium text-[#7D5E6D]"
         >
           <Menu className="h-5 w-5" />
           <span>More</span>

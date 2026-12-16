@@ -231,10 +231,10 @@ export function DashboardPage() {
       {/* Header + Quick Actions */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#6A766F]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#7D5E6D]">
             {formatDisplayDate(date)}
           </p>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1D2420] mt-0.5">
+          <h1 className="text-2xl font-bold tracking-tight text-[#291A21] mt-0.5">
             Welcome back, {data.user.name}
           </h1>
         </div>
@@ -243,7 +243,7 @@ export function DashboardPage() {
             type="date"
             value={date}
             onChange={(e) => e.target.value && setDate(e.target.value)}
-            className="rounded-xl border border-[#DCE0D6] bg-white px-3 py-2 text-xs font-medium text-[#2F3A34]"
+            className="rounded-xl border border-[#E9D2DB] bg-white px-3 py-2 text-xs font-medium text-[#49343E]"
           />
           <Button size="sm" onClick={() => setFoodModalOpen(true)}>
             <Plus className="h-4 w-4" />
@@ -281,17 +281,17 @@ export function DashboardPage() {
         <Card className="lg:col-span-6 xl:col-span-5 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-base font-semibold text-[#1D2420]">
+              <h2 className="text-base font-semibold text-[#291A21]">
                 Calories & Protein
               </h2>
-              <p className="text-xs text-[#6A766F]">
+              <p className="text-xs text-[#7D5E6D]">
                 Target: {data.nutrition.calories_target} kcal •{' '}
                 {data.nutrition.protein_target_g} g protein
               </p>
             </div>
             <Link
               to="/food"
-              className="text-xs font-medium text-[#3D6B57] hover:underline flex items-center gap-1 shrink-0"
+              className="text-xs font-medium text-[#BE4B76] hover:underline flex items-center gap-1 shrink-0"
             >
               Food log <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -304,11 +304,11 @@ export function DashboardPage() {
                 max={data.nutrition.calories_target}
                 size={112}
                 strokeWidth={9}
-                color="#3D6B57"
+                color="#BE4B76"
                 centerLabel={`${data.nutrition.calories_consumed}`}
                 centerSub={remainingLabel}
               />
-              <span className="mt-2 text-xs font-semibold text-[#3A433E]">
+              <span className="mt-2 text-xs font-semibold text-[#4E3742]">
                 Calories Consumed
               </span>
             </div>
@@ -319,36 +319,36 @@ export function DashboardPage() {
                 max={data.nutrition.protein_target_g}
                 size={112}
                 strokeWidth={9}
-                color="#5B8C75"
+                color="#D66D92"
                 centerLabel={`${data.nutrition.protein_g.toFixed(0)}g`}
                 centerSub={`of ${data.nutrition.protein_target_g}g`}
               />
-              <span className="mt-2 text-xs font-semibold text-[#3A433E]">
+              <span className="mt-2 text-xs font-semibold text-[#4E3742]">
                 Protein
               </span>
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-[#EEF0EA] grid grid-cols-3 gap-3 text-center">
+          <div className="mt-4 pt-3 border-t border-[#F5E8ED] grid grid-cols-3 gap-3 text-center">
             <div>
-              <p className="text-[11px] text-[#7D8982]">Target</p>
+              <p className="text-[11px] text-[#967986]">Target</p>
               <p className="text-sm font-semibold tabular-nums">
                 {data.nutrition.calories_target} kcal
               </p>
             </div>
             <div>
-              <p className="text-[11px] text-[#7D8982]">Consumed</p>
+              <p className="text-[11px] text-[#967986]">Consumed</p>
               <p className="text-sm font-semibold tabular-nums">
                 {data.nutrition.calories_consumed} kcal
               </p>
             </div>
             <div>
-              <p className="text-[11px] text-[#7D8982]">Remaining</p>
+              <p className="text-[11px] text-[#967986]">Remaining</p>
               <p
                 className={`text-sm font-semibold tabular-nums ${
                   data.nutrition.calories_remaining < 0
                     ? 'text-amber-700'
-                    : 'text-[#3D6B57]'
+                    : 'text-[#BE4B76]'
                 }`}
               >
                 {data.nutrition.calories_remaining} kcal
@@ -359,14 +359,14 @@ export function DashboardPage() {
 
         <Card className="lg:col-span-6 xl:col-span-7 flex flex-col gap-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#1D2420]">
+            <h2 className="text-base font-semibold text-[#291A21]">
               Daily Macros & Hydration
             </h2>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => handleQuickWater(250)}
-                className="rounded-lg bg-[#E8F0EC] px-2.5 py-1 text-xs font-semibold text-[#284D3D] hover:bg-[#DAE7E0] cursor-pointer"
+                className="rounded-lg bg-[#FBEAF0] px-2.5 py-1 text-xs font-semibold text-[#7C2748] hover:bg-[#F5D8E3] cursor-pointer"
               >
                 +250 ml Water
               </button>
@@ -376,8 +376,8 @@ export function DashboardPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="font-medium text-[#3A433E]">Carbohydrates</span>
-                <span className="tabular-nums text-[#5A655E]">
+                <span className="font-medium text-[#4E3742]">Carbohydrates</span>
+                <span className="tabular-nums text-[#6E5260]">
                   {data.nutrition.carbs_g.toFixed(1)} /{' '}
                   {data.nutrition.carbs_target_g} g
                 </span>
@@ -385,14 +385,14 @@ export function DashboardPage() {
               <ProgressBar
                 value={data.nutrition.carbs_g}
                 max={data.nutrition.carbs_target_g}
-                color="#6D8F7F"
+                color="#DF84A4"
               />
             </div>
 
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="font-medium text-[#3A433E]">Fat</span>
-                <span className="tabular-nums text-[#5A655E]">
+                <span className="font-medium text-[#4E3742]">Fat</span>
+                <span className="tabular-nums text-[#6E5260]">
                   {data.nutrition.fat_g.toFixed(1)} /{' '}
                   {data.nutrition.fat_target_g} g
                 </span>
@@ -400,14 +400,14 @@ export function DashboardPage() {
               <ProgressBar
                 value={data.nutrition.fat_g}
                 max={data.nutrition.fat_target_g}
-                color="#B88B58"
+                color="#D48A7E"
               />
             </div>
 
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="font-medium text-[#3A433E]">Fibre</span>
-                <span className="tabular-nums text-[#5A655E]">
+                <span className="font-medium text-[#4E3742]">Fibre</span>
+                <span className="tabular-nums text-[#6E5260]">
                   {data.nutrition.fibre_g.toFixed(1)} /{' '}
                   {data.nutrition.fibre_target_g} g
                 </span>
@@ -415,31 +415,31 @@ export function DashboardPage() {
               <ProgressBar
                 value={data.nutrition.fibre_g}
                 max={data.nutrition.fibre_target_g}
-                color="#4E7A65"
+                color="#C95F86"
               />
             </div>
 
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="font-medium text-[#3A433E]">Water Intake</span>
-                <span className="tabular-nums text-[#5A655E]">
+                <span className="font-medium text-[#4E3742]">Water Intake</span>
+                <span className="tabular-nums text-[#6E5260]">
                   {data.water.total_ml} / {data.water.target_ml} ml
                 </span>
               </div>
               <ProgressBar
                 value={data.water.total_ml}
                 max={data.water.target_ml}
-                color="#4A8594"
+                color="#5E8CA6"
               />
             </div>
 
             <div className="space-y-1.5 sm:col-span-2">
               <div className="flex justify-between text-xs">
-                <span className="font-medium text-[#3A433E] flex items-center gap-1.5">
-                  <Footprints className="h-3.5 w-3.5 text-[#3D6B57]" />
+                <span className="font-medium text-[#4E3742] flex items-center gap-1.5">
+                  <Footprints className="h-3.5 w-3.5 text-[#BE4B76]" />
                   Daily Steps
                 </span>
-                <span className="tabular-nums text-[#5A655E]">
+                <span className="tabular-nums text-[#6E5260]">
                   {data.steps.today_steps.toLocaleString()} /{' '}
                   {data.steps.target.toLocaleString()} steps
                 </span>
@@ -447,7 +447,7 @@ export function DashboardPage() {
               <ProgressBar
                 value={data.steps.today_steps}
                 max={data.steps.target}
-                color="#3D6B57"
+                color="#BE4B76"
               />
             </div>
           </div>
@@ -459,10 +459,10 @@ export function DashboardPage() {
         <Card>
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#6A766F]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#7D5E6D]">
                 Current Weight
               </p>
-              <p className="mt-1 text-2xl font-bold text-[#1D2420] tabular-nums">
+              <p className="mt-1 text-2xl font-bold text-[#291A21] tabular-nums">
                 {data.weight.current_kg !== null
                   ? `${data.weight.current_kg} kg`
                   : 'Not logged'}
@@ -470,21 +470,21 @@ export function DashboardPage() {
             </div>
             <Link
               to="/weight"
-              className="rounded-lg bg-[#EFF2EB] px-2.5 py-1 text-xs font-medium text-[#3A433E] hover:bg-[#E2E7DC]"
+              className="rounded-lg bg-[#F9EDF1] px-2.5 py-1 text-xs font-medium text-[#4E3742] hover:bg-[#F2DDE5]"
             >
               History
             </Link>
           </div>
-          <div className="mt-3 text-xs text-[#5A655E] space-y-1">
+          <div className="mt-3 text-xs text-[#6E5260] space-y-1">
             <p>
               Weekly average:{' '}
-              <span className="font-semibold text-[#1D2420] tabular-nums">
+              <span className="font-semibold text-[#291A21] tabular-nums">
                 {data.weight.current_week_avg_kg !== null
                   ? `${data.weight.current_week_avg_kg} kg`
                   : '—'}
               </span>
             </p>
-            <p className="text-[#7D8982]">
+            <p className="text-[#967986]">
               {data.weight.weekly_trend_delta_kg !== null
                 ? `Week-over-week average change: ${
                     data.weight.weekly_trend_delta_kg > 0 ? '+' : ''
@@ -497,10 +497,10 @@ export function DashboardPage() {
         <Card>
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#6A766F]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#7D5E6D]">
                 Workouts Today
               </p>
-              <p className="mt-1 text-2xl font-bold text-[#1D2420] tabular-nums">
+              <p className="mt-1 text-2xl font-bold text-[#291A21] tabular-nums">
                 {data.workouts.completed_count}
                 {data.workouts.planned_count > 0
                   ? ` / ${data.workouts.planned_count}`
@@ -509,7 +509,7 @@ export function DashboardPage() {
             </div>
             <Link
               to="/workouts"
-              className="rounded-lg bg-[#EFF2EB] px-2.5 py-1 text-xs font-medium text-[#3A433E] hover:bg-[#E2E7DC]"
+              className="rounded-lg bg-[#F9EDF1] px-2.5 py-1 text-xs font-medium text-[#4E3742] hover:bg-[#F2DDE5]"
             >
               Planner
             </Link>
@@ -526,7 +526,7 @@ export function DashboardPage() {
                       key={wp.id}
                       className="flex items-center justify-between gap-2 text-xs"
                     >
-                      <span className="truncate font-medium text-[#2F3A34]">
+                      <span className="truncate font-medium text-[#49343E]">
                         {wp.title}
                       </span>
                       {isDone ? (
@@ -541,7 +541,7 @@ export function DashboardPage() {
                               wp.category
                             )
                           }
-                          className="text-[#3D6B57] font-semibold hover:underline cursor-pointer shrink-0"
+                          className="text-[#BE4B76] font-semibold hover:underline cursor-pointer shrink-0"
                         >
                           Mark Done
                         </button>
@@ -551,7 +551,7 @@ export function DashboardPage() {
                 })}
               </div>
             ) : (
-              <p className="text-xs text-[#7D8982]">
+              <p className="text-xs text-[#967986]">
                 No scheduled workout for this weekday. Log any session or rest day.
               </p>
             )}
@@ -561,23 +561,23 @@ export function DashboardPage() {
         <Card>
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#6A766F]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#7D5E6D]">
                 Daily Habits
               </p>
-              <p className="mt-1 text-2xl font-bold text-[#1D2420] tabular-nums">
+              <p className="mt-1 text-2xl font-bold text-[#291A21] tabular-nums">
                 {data.habits.completed_count} / {data.habits.total_count}
               </p>
             </div>
             <Link
               to="/habits"
-              className="rounded-lg bg-[#EFF2EB] px-2.5 py-1 text-xs font-medium text-[#3A433E] hover:bg-[#E2E7DC]"
+              className="rounded-lg bg-[#F9EDF1] px-2.5 py-1 text-xs font-medium text-[#4E3742] hover:bg-[#F2DDE5]"
             >
               Manage
             </Link>
           </div>
           <div className="mt-3 space-y-1.5">
             {data.habits.list.length === 0 ? (
-              <p className="text-xs text-[#7D8982]">
+              <p className="text-xs text-[#967986]">
                 No habits created yet. Add your daily wellness habits!
               </p>
             ) : (
@@ -586,16 +586,16 @@ export function DashboardPage() {
                   key={habit.id}
                   type="button"
                   onClick={() => handleToggleHabit(habit.id)}
-                  className="flex w-full items-center gap-2 text-left text-xs text-[#2F3A34] hover:text-[#3D6B57] cursor-pointer"
+                  className="flex w-full items-center gap-2 text-left text-xs text-[#49343E] hover:text-[#BE4B76] cursor-pointer"
                 >
                   {habit.completed_today ? (
-                    <CheckCircle2 className="h-4 w-4 text-[#3D6B57] shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-[#BE4B76] shrink-0" />
                   ) : (
-                    <Circle className="h-4 w-4 text-[#9BA69F] shrink-0" />
+                    <Circle className="h-4 w-4 text-[#B598A4] shrink-0" />
                   )}
                   <span
                     className={`truncate ${
-                      habit.completed_today ? 'line-through text-[#7D8982]' : ''
+                      habit.completed_today ? 'line-through text-[#967986]' : ''
                     }`}
                   >
                     {habit.title}
@@ -612,17 +612,17 @@ export function DashboardPage() {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-base font-semibold text-[#1D2420]">
+              <h2 className="text-base font-semibold text-[#291A21]">
                 Weight Trend
               </h2>
-              <p className="text-xs text-[#6A766F]">
+              <p className="text-xs text-[#7D5E6D]">
                 Recent entries (weekly averages smooth daily water shifts)
               </p>
             </div>
             <Badge tone="neutral">kg</Badge>
           </div>
           {data.weight.chart.length < 1 ? (
-            <div className="flex h-52 items-center justify-center text-sm text-[#7D8982]">
+            <div className="flex h-52 items-center justify-center text-sm text-[#967986]">
               Log your first weigh-in to see your trend chart.
             </div>
           ) : (
@@ -631,19 +631,19 @@ export function DashboardPage() {
                 <AreaChart data={data.weight.chart}>
                   <defs>
                     <linearGradient id="weightGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3D6B57" stopOpacity={0.22} />
-                      <stop offset="95%" stopColor="#3D6B57" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#BE4B76" stopOpacity={0.22} />
+                      <stop offset="95%" stopColor="#BE4B76" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                   <XAxis
                     dataKey="date"
                     tickFormatter={formatShortDate}
-                    tick={{ fontSize: 11, fill: '#6A766F' }}
+                    tick={{ fontSize: 11, fill: '#7D5E6D' }}
                   />
                   <YAxis
                     domain={['dataMin - 1', 'dataMax + 1']}
-                    tick={{ fontSize: 11, fill: '#6A766F' }}
+                    tick={{ fontSize: 11, fill: '#7D5E6D' }}
                     width={42}
                   />
                   <Tooltip
@@ -653,7 +653,7 @@ export function DashboardPage() {
                   <Area
                     type="monotone"
                     dataKey="weight_kg"
-                    stroke="#3D6B57"
+                    stroke="#BE4B76"
                     strokeWidth={2.5}
                     fill="url(#weightGrad)"
                   />
@@ -666,16 +666,16 @@ export function DashboardPage() {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-base font-semibold text-[#1D2420]">
+              <h2 className="text-base font-semibold text-[#291A21]">
                 7-Day Calories & Protein
               </h2>
-              <p className="text-xs text-[#6A766F]">
+              <p className="text-xs text-[#7D5E6D]">
                 Logged nutrition across the past week
               </p>
             </div>
             <Link
               to="/analytics"
-              className="text-xs font-medium text-[#3D6B57] hover:underline"
+              className="text-xs font-medium text-[#BE4B76] hover:underline"
             >
               Full Analytics
             </Link>
@@ -683,21 +683,21 @@ export function DashboardPage() {
           <div className="h-56">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.charts.nutrition_7d}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                 <XAxis
                   dataKey="date"
                   tickFormatter={formatShortDate}
-                  tick={{ fontSize: 11, fill: '#6A766F' }}
+                  tick={{ fontSize: 11, fill: '#7D5E6D' }}
                 />
                 <YAxis
                   yAxisId="cal"
-                  tick={{ fontSize: 11, fill: '#6A766F' }}
+                  tick={{ fontSize: 11, fill: '#7D5E6D' }}
                   width={42}
                 />
                 <YAxis
                   yAxisId="prot"
                   orientation="right"
-                  tick={{ fontSize: 11, fill: '#6A766F' }}
+                  tick={{ fontSize: 11, fill: '#7D5E6D' }}
                   width={36}
                 />
                 <Tooltip
@@ -707,14 +707,14 @@ export function DashboardPage() {
                   yAxisId="cal"
                   dataKey="calories"
                   name="Calories (kcal)"
-                  fill="#3D6B57"
+                  fill="#BE4B76"
                   radius={[6, 6, 0, 0]}
                 />
                 <Bar
                   yAxisId="prot"
                   dataKey="protein_g"
                   name="Protein (g)"
-                  fill="#94B8A7"
+                  fill="#E6A1BA"
                   radius={[6, 6, 0, 0]}
                 />
               </BarChart>
@@ -728,14 +728,14 @@ export function DashboardPage() {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Utensils className="h-4 w-4 text-[#3D6B57]" />
-              <h2 className="text-base font-semibold text-[#1D2420]">
+              <Utensils className="h-4 w-4 text-[#BE4B76]" />
+              <h2 className="text-base font-semibold text-[#291A21]">
                 Today&apos;s Meals Summary
               </h2>
             </div>
             <Link
               to="/food"
-              className="text-xs font-medium text-[#3D6B57] hover:underline"
+              className="text-xs font-medium text-[#BE4B76] hover:underline"
             >
               Open Food Tracker
             </Link>
@@ -744,13 +744,13 @@ export function DashboardPage() {
             {data.today_meals.planned_vs_actual.slot_comparison.map((slot) => (
               <div
                 key={slot.meal_type}
-                className="flex items-center justify-between rounded-xl border border-[#EEF0EA] bg-[#FAFBF8] px-3.5 py-2.5"
+                className="flex items-center justify-between rounded-xl border border-[#F5E8ED] bg-[#FFF9FB] px-3.5 py-2.5"
               >
                 <div>
-                  <p className="text-sm font-medium text-[#1D2420]">
+                  <p className="text-sm font-medium text-[#291A21]">
                     {MEAL_TYPE_LABELS[slot.meal_type]}
                   </p>
-                  <p className="text-xs text-[#6A766F]">
+                  <p className="text-xs text-[#7D5E6D]">
                     {slot.logged_count} logged
                     {slot.planned_count > 0
                       ? ` • Planned: ${Math.round(slot.planned.calories)} kcal (${slot.planned.protein_g.toFixed(0)}g P)`
@@ -758,10 +758,10 @@ export function DashboardPage() {
                   </p>
                 </div>
                 <div className="text-right tabular-nums">
-                  <p className="text-sm font-semibold text-[#1D2420]">
+                  <p className="text-sm font-semibold text-[#291A21]">
                     {Math.round(slot.actual.calories)} kcal
                   </p>
-                  <p className="text-xs text-[#5A655E]">
+                  <p className="text-xs text-[#6E5260]">
                     {slot.actual.protein_g.toFixed(1)} g protein
                   </p>
                 </div>
@@ -774,25 +774,25 @@ export function DashboardPage() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#3D6B57]" />
-                <h2 className="text-base font-semibold text-[#1D2420]">
+                <Sparkles className="h-4 w-4 text-[#BE4B76]" />
+                <h2 className="text-base font-semibold text-[#291A21]">
                   Active Weekly Meal Plan
                 </h2>
               </div>
               <Link
                 to="/meal-planner"
-                className="text-xs font-medium text-[#3D6B57] hover:underline"
+                className="text-xs font-medium text-[#BE4B76] hover:underline"
               >
                 Open Planner
               </Link>
             </div>
             {data.today_meals.planned_vs_actual.active_plan ? (
               <div className="space-y-3">
-                <div className="rounded-xl bg-[#E8F0EC] px-4 py-3">
-                  <p className="text-sm font-semibold text-[#1F4032]">
+                <div className="rounded-xl bg-[#FBEAF0] px-4 py-3">
+                  <p className="text-sm font-semibold text-[#6E2140]">
                     {data.today_meals.planned_vs_actual.active_plan.title}
                   </p>
-                  <p className="text-xs text-[#315746] mt-0.5">
+                  <p className="text-xs text-[#a33b62] mt-0.5">
                     Mode:{' '}
                     {data.today_meals.planned_vs_actual.active_plan.mode ===
                     'same_every_day'
@@ -806,17 +806,17 @@ export function DashboardPage() {
                       (pm) => (
                         <div
                           key={pm.id}
-                          className="flex items-center justify-between rounded-xl border border-[#EEF0EA] px-3.5 py-2 text-sm"
+                          className="flex items-center justify-between rounded-xl border border-[#F5E8ED] px-3.5 py-2 text-sm"
                         >
                           <div>
-                            <span className="text-xs uppercase font-semibold text-[#6A766F] mr-2">
+                            <span className="text-xs uppercase font-semibold text-[#7D5E6D] mr-2">
                               {MEAL_TYPE_LABELS[pm.meal_type]}
                             </span>
-                            <span className="font-medium text-[#1D2420]">
+                            <span className="font-medium text-[#291A21]">
                               {pm.meal_name}
                             </span>
                           </div>
-                          <span className="text-xs text-[#5A655E] tabular-nums">
+                          <span className="text-xs text-[#6E5260] tabular-nums">
                             {Math.round(pm.totals.calories)} kcal
                           </span>
                         </div>
@@ -824,14 +824,14 @@ export function DashboardPage() {
                     )}
                   </div>
                 ) : (
-                  <p className="text-sm text-[#6A766F]">
+                  <p className="text-sm text-[#7D5E6D]">
                     Add meals to this plan in My Weekly Meal Planner.
                   </p>
                 )}
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-[#D7DDD1] p-6 text-center">
-                <p className="text-sm text-[#5A655E]">
+              <div className="rounded-xl border border-dashed border-[#E8CDD7] p-6 text-center">
+                <p className="text-sm text-[#6E5260]">
                   No active weekly meal plan yet.
                 </p>
                 <Link to="/meal-planner">
@@ -842,9 +842,9 @@ export function DashboardPage() {
               </div>
             )}
           </div>
-          <div className="mt-4 pt-3 border-t border-[#EEF0EA] flex justify-between text-xs text-[#6A766F]">
+          <div className="mt-4 pt-3 border-t border-[#F5E8ED] flex justify-between text-xs text-[#7D5E6D]">
             <span>Weekly plans stay separate from actual food logs.</span>
-            <Link to="/groceries" className="text-[#3D6B57] font-medium hover:underline">
+            <Link to="/groceries" className="text-[#BE4B76] font-medium hover:underline">
               View Grocery List
             </Link>
           </div>
@@ -948,14 +948,14 @@ export function DashboardPage() {
         title="Log Steps or Exercise"
         subtitle={`Date: ${date}`}
       >
-        <div className="mb-4 inline-flex rounded-xl bg-[#EFF2EB] p-1">
+        <div className="mb-4 inline-flex rounded-xl bg-[#F9EDF1] p-1">
           <button
             type="button"
             onClick={() => setActivityTab('steps')}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
               activityTab === 'steps'
-                ? 'bg-white text-[#1D2420] shadow-xs'
-                : 'text-[#5A655E]'
+                ? 'bg-white text-[#291A21] shadow-xs'
+                : 'text-[#6E5260]'
             }`}
           >
             Daily Steps
@@ -965,8 +965,8 @@ export function DashboardPage() {
             onClick={() => setActivityTab('workout')}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
               activityTab === 'workout'
-                ? 'bg-white text-[#1D2420] shadow-xs'
-                : 'text-[#5A655E]'
+                ? 'bg-white text-[#291A21] shadow-xs'
+                : 'text-[#6E5260]'
             }`}
           >
             Workout Session

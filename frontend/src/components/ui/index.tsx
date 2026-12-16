@@ -10,7 +10,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-[#E3E7DE] bg-white p-5 shadow-[0_1px_3px_rgba(25,35,28,0.04)] ${className}`}
+      className={`rounded-2xl border border-[#EEDCE3] bg-white p-5 shadow-[0_1px_3px_rgba(25,35,28,0.04)] ${className}`}
     >
       {children}
     </div>
@@ -31,13 +31,13 @@ export function Button({
   loading?: boolean;
 }) {
   const base =
-    'inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-[#3D6B57]/30 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+    'inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-[#BE4B76]/30 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
   const variants = {
-    primary: 'bg-[#3D6B57] text-white hover:bg-[#315746]',
-    secondary: 'bg-[#E8F0EC] text-[#284D3D] hover:bg-[#DAE7E0]',
+    primary: 'bg-[#BE4B76] text-white hover:bg-[#a33b62]',
+    secondary: 'bg-[#FBEAF0] text-[#7C2748] hover:bg-[#F5D8E3]',
     outline:
-      'border border-[#DCE0D6] bg-white text-[#2F3A34] hover:bg-[#F4F6F1]',
-    ghost: 'text-[#5A655E] hover:bg-[#EFF2EB] hover:text-[#1D2420]',
+      'border border-[#E9D2DB] bg-white text-[#49343E] hover:bg-[#FAF0F4]',
+    ghost: 'text-[#6E5260] hover:bg-[#F9EDF1] hover:text-[#291A21]',
     danger: 'bg-red-50 text-red-700 hover:bg-red-100 border border-red-200',
   };
   const sizes = {
@@ -71,15 +71,15 @@ export function Input({
   return (
     <label className="block space-y-1.5">
       {label && (
-        <span className="block text-xs font-semibold uppercase tracking-wide text-[#5A655E]">
+        <span className="block text-xs font-semibold uppercase tracking-wide text-[#6E5260]">
           {label}
         </span>
       )}
       <input
         {...props}
-        className={`w-full rounded-xl border border-[#DCE0D6] bg-white px-3.5 py-2 text-sm text-[#1D2420] placeholder:text-[#96A29B] focus:border-[#3D6B57] focus:outline-none focus:ring-2 focus:ring-[#3D6B57]/15 ${className}`}
+        className={`w-full rounded-xl border border-[#E9D2DB] bg-white px-3.5 py-2 text-sm text-[#291A21] placeholder:text-[#AE929E] focus:border-[#BE4B76] focus:outline-none focus:ring-2 focus:ring-[#BE4B76]/15 ${className}`}
       />
-      {hint && !error && <span className="block text-xs text-[#7D8982]">{hint}</span>}
+      {hint && !error && <span className="block text-xs text-[#967986]">{hint}</span>}
       {error && <span className="block text-xs text-red-600">{error}</span>}
     </label>
   );
@@ -96,13 +96,13 @@ export function Select({
   return (
     <label className="block space-y-1.5">
       {label && (
-        <span className="block text-xs font-semibold uppercase tracking-wide text-[#5A655E]">
+        <span className="block text-xs font-semibold uppercase tracking-wide text-[#6E5260]">
           {label}
         </span>
       )}
       <select
         {...props}
-        className={`w-full rounded-xl border border-[#DCE0D6] bg-white px-3.5 py-2 text-sm text-[#1D2420] focus:border-[#3D6B57] focus:outline-none focus:ring-2 focus:ring-[#3D6B57]/15 ${className}`}
+        className={`w-full rounded-xl border border-[#E9D2DB] bg-white px-3.5 py-2 text-sm text-[#291A21] focus:border-[#BE4B76] focus:outline-none focus:ring-2 focus:ring-[#BE4B76]/15 ${className}`}
       >
         {children}
       </select>
@@ -120,13 +120,13 @@ export function Textarea({
   return (
     <label className="block space-y-1.5">
       {label && (
-        <span className="block text-xs font-semibold uppercase tracking-wide text-[#5A655E]">
+        <span className="block text-xs font-semibold uppercase tracking-wide text-[#6E5260]">
           {label}
         </span>
       )}
       <textarea
         {...props}
-        className={`w-full rounded-xl border border-[#DCE0D6] bg-white px-3.5 py-2 text-sm text-[#1D2420] placeholder:text-[#96A29B] focus:border-[#3D6B57] focus:outline-none focus:ring-2 focus:ring-[#3D6B57]/15 ${className}`}
+        className={`w-full rounded-xl border border-[#E9D2DB] bg-white px-3.5 py-2 text-sm text-[#291A21] placeholder:text-[#AE929E] focus:border-[#BE4B76] focus:outline-none focus:ring-2 focus:ring-[#BE4B76]/15 ${className}`}
       />
     </label>
   );
@@ -140,8 +140,8 @@ export function Badge({
   tone?: 'neutral' | 'sage' | 'amber' | 'blue' | 'red';
 }) {
   const styles = {
-    neutral: 'bg-[#EFF2EB] text-[#4C5851]',
-    sage: 'bg-[#E8F0EC] text-[#2B5342]',
+    neutral: 'bg-[#F9EDF1] text-[#5E4450]',
+    sage: 'bg-[#FBEAF0] text-[#7C2748]',
     amber: 'bg-amber-50 text-amber-800 border border-amber-200/70',
     blue: 'bg-sky-50 text-sky-800 border border-sky-200/70',
     red: 'bg-red-50 text-red-700 border border-red-200/70',
@@ -178,19 +178,19 @@ export function Modal({
       aria-modal="true"
     >
       <div
-        className={`w-full ${maxWidth} max-h-[90vh] flex flex-col rounded-2xl border border-[#E3E7DE] bg-white shadow-2xl overflow-hidden`}
+        className={`w-full ${maxWidth} max-h-[90vh] flex flex-col rounded-2xl border border-[#EEDCE3] bg-white shadow-2xl overflow-hidden`}
       >
-        <div className="flex items-start justify-between border-b border-[#E3E7DE] px-6 py-4">
+        <div className="flex items-start justify-between border-b border-[#EEDCE3] px-6 py-4">
           <div>
-            <h2 className="text-lg font-semibold text-[#1D2420]">{title}</h2>
+            <h2 className="text-lg font-semibold text-[#291A21]">{title}</h2>
             {subtitle && (
-              <p className="mt-0.5 text-xs text-[#6A766F]">{subtitle}</p>
+              <p className="mt-0.5 text-xs text-[#7D5E6D]">{subtitle}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-[#6A766F] hover:bg-[#EFF2EB] hover:text-[#1D2420]"
+            className="rounded-lg p-1.5 text-[#7D5E6D] hover:bg-[#F9EDF1] hover:text-[#291A21]"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
@@ -205,7 +205,7 @@ export function Modal({
 export function ProgressBar({
   value,
   max,
-  color = '#3D6B57',
+  color = '#BE4B76',
   height = 'h-2',
 }: {
   value: number;
@@ -215,7 +215,7 @@ export function ProgressBar({
 }) {
   const pct = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
   return (
-    <div className={`w-full overflow-hidden rounded-full bg-[#ECEFE8] ${height}`}>
+    <div className={`w-full overflow-hidden rounded-full bg-[#F6E9EE] ${height}`}>
       <div
         className="h-full rounded-full transition-all duration-500"
         style={{ width: `${pct}%`, backgroundColor: color }}
@@ -229,7 +229,7 @@ export function ProgressRing({
   max,
   size = 112,
   strokeWidth = 9,
-  color = '#3D6B57',
+  color = '#BE4B76',
   centerLabel,
   centerSub,
 }: {
@@ -257,7 +257,7 @@ export function ProgressRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#ECEFE8"
+          stroke="#F6E9EE"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -274,11 +274,11 @@ export function ProgressRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
-        <span className="text-base font-bold text-[#1D2420] tabular-nums leading-tight">
+        <span className="text-base font-bold text-[#291A21] tabular-nums leading-tight">
           {centerLabel}
         </span>
         {centerSub && (
-          <span className="text-[11px] text-[#6A766F] leading-tight mt-0.5">
+          <span className="text-[11px] text-[#7D5E6D] leading-tight mt-0.5">
             {centerSub}
           </span>
         )}
@@ -299,12 +299,12 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D7DDD1] bg-[#FAFBF8] px-6 py-10 text-center">
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F0EC] text-[#3D6B57]">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E8CDD7] bg-[#FFF9FB] px-6 py-10 text-center">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FBEAF0] text-[#BE4B76]">
         {icon}
       </div>
-      <h3 className="text-base font-semibold text-[#1D2420]">{title}</h3>
-      <p className="mt-1 max-w-md text-sm text-[#6A766F] leading-relaxed">
+      <h3 className="text-base font-semibold text-[#291A21]">{title}</h3>
+      <p className="mt-1 max-w-md text-sm text-[#7D5E6D] leading-relaxed">
         {description}
       </p>
       {action && <div className="mt-4">{action}</div>}
@@ -314,8 +314,8 @@ export function EmptyState({
 
 export function PageLoader({ label = 'Loading...' }: { label?: string }) {
   return (
-    <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 text-[#6A766F]">
-      <Loader2 className="h-7 w-7 animate-spin text-[#3D6B57]" />
+    <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 text-[#7D5E6D]">
+      <Loader2 className="h-7 w-7 animate-spin text-[#BE4B76]" />
       <p className="text-sm font-medium">{label}</p>
     </div>
   );

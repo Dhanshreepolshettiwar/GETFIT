@@ -46,16 +46,16 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F7F3] flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-[#FDF6F8] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3D6B57] text-white shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#BE4B76] text-white shadow-sm">
             <Leaf className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1D2420]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#291A21]">
             MyFit – Personal Wellness Tracker
           </h1>
-          <p className="text-sm text-[#6A766F]">
+          <p className="text-sm text-[#7D5E6D]">
             {activeMode === 'setup'
               ? 'Create your private owner account to initialize your wellness workspace.'
               : activeMode === 'register'
@@ -66,7 +66,7 @@ export function LoginPage() {
 
         <Card className="p-6 sm:p-7">
           {activeMode === 'setup' && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#C8DDD2] bg-[#EFF6F2] p-3 text-xs text-[#284D3D]">
+            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#EBBDD0] bg-[#FDF0F5] p-3 text-xs text-[#7C2748]">
               <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5" />
               <span>
                 First-time setup: public registration stays closed by default once
@@ -128,12 +128,12 @@ export function LoginPage() {
           </form>
 
           {!needsSetup && allowRegister && (
-            <div className="mt-5 border-t border-[#EEF0EA] pt-4 text-center text-sm text-[#5A655E]">
+            <div className="mt-5 border-t border-[#F5E8ED] pt-4 text-center text-sm text-[#6E5260]">
               {mode === 'login' ? (
                 <button
                   type="button"
                   onClick={() => setMode('register')}
-                  className="font-medium text-[#3D6B57] hover:underline cursor-pointer"
+                  className="font-medium text-[#BE4B76] hover:underline cursor-pointer"
                 >
                   Create a new account
                 </button>
@@ -141,7 +141,7 @@ export function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setMode('login')}
-                  className="font-medium text-[#3D6B57] hover:underline cursor-pointer"
+                  className="font-medium text-[#BE4B76] hover:underline cursor-pointer"
                 >
                   Already have an account? Sign in
                 </button>
@@ -150,7 +150,7 @@ export function LoginPage() {
           )}
 
           {!needsSetup && !allowRegister && (
-            <p className="mt-5 border-t border-[#EEF0EA] pt-4 text-center text-xs text-[#7D8982]">
+            <p className="mt-5 border-t border-[#F5E8ED] pt-4 text-center text-xs text-[#967986]">
               Private workspace — public sign-up is disabled by the owner.
             </p>
           )}

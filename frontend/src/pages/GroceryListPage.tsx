@@ -265,10 +265,10 @@ export function GroceryListPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between no-print">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1D2420]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#291A21]">
             Weekly Grocery List
           </h1>
-          <p className="text-sm text-[#6A766F]">
+          <p className="text-sm text-[#7D5E6D]">
             Automatically combines duplicate ingredients from your saved weekly
             meal plan.
           </p>
@@ -280,7 +280,7 @@ export function GroceryListPage() {
               <select
                 value={selectedPlanToGenerate}
                 onChange={(e) => setSelectedPlanToGenerate(e.target.value)}
-                className="rounded-xl border border-[#DCE0D6] bg-white px-3 py-2 text-xs font-medium"
+                className="rounded-xl border border-[#E9D2DB] bg-white px-3 py-2 text-xs font-medium"
               >
                 {plans.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -323,7 +323,7 @@ export function GroceryListPage() {
                 <select
                   value={currentList.id}
                   onChange={(e) => setSelectedListId(e.target.value)}
-                  className="rounded-xl border border-[#DCE0D6] bg-white px-3 py-2 text-sm font-medium"
+                  className="rounded-xl border border-[#E9D2DB] bg-white px-3 py-2 text-sm font-medium"
                 >
                   {lists.map((l) => (
                     <option key={l.id} value={l.id}>
@@ -333,10 +333,10 @@ export function GroceryListPage() {
                 </select>
               )}
               <div>
-                <h2 className="text-base font-semibold text-[#1D2420]">
+                <h2 className="text-base font-semibold text-[#291A21]">
                   {currentList.title}
                 </h2>
-                <p className="text-xs text-[#6A766F]">
+                <p className="text-xs text-[#7D5E6D]">
                   {pendingItems.length} pending • {purchasedItems.length}{' '}
                   purchased
                 </p>
@@ -379,24 +379,24 @@ export function GroceryListPage() {
 
           {/* Pending Items by Category */}
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#5A655E]">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#6E5260]">
               Pending Items ({pendingItems.length})
             </h3>
             {pendingItems.length === 0 ? (
-              <Card className="p-6 text-center text-sm text-[#6A766F]">
+              <Card className="p-6 text-center text-sm text-[#7D5E6D]">
                 All items on this list are checked off!
               </Card>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {Array.from(groupedPending.entries()).map(([cat, items]) => (
                   <Card key={cat} className="space-y-3">
-                    <div className="flex items-center justify-between border-b border-[#EEF0EA] pb-2">
-                      <h4 className="text-sm font-semibold text-[#1D2420]">
+                    <div className="flex items-center justify-between border-b border-[#F5E8ED] pb-2">
+                      <h4 className="text-sm font-semibold text-[#291A21]">
                         {cat}
                       </h4>
                       <Badge tone="neutral">{items.length}</Badge>
                     </div>
-                    <div className="divide-y divide-[#F0F2EC]">
+                    <div className="divide-y divide-[#F6E9EE]">
                       {items.map((item) => (
                         <div
                           key={item.id}
@@ -407,18 +407,18 @@ export function GroceryListPage() {
                               type="checkbox"
                               checked={item.is_purchased}
                               onChange={() => handleTogglePurchased(item)}
-                              className="h-4 w-4 rounded border-[#C5CCC0] text-[#3D6B57]"
+                              className="h-4 w-4 rounded border-[#E6CBD5] text-[#BE4B76]"
                             />
                             <div className="min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-sm font-medium text-[#1D2420]">
+                                <span className="text-sm font-medium text-[#291A21]">
                                   {item.item_name}
                                 </span>
                                 {item.is_manual && (
                                   <Badge tone="blue">Manual</Badge>
                                 )}
                               </div>
-                              <p className="text-xs font-semibold text-[#3D6B57] tabular-nums">
+                              <p className="text-xs font-semibold text-[#BE4B76] tabular-nums">
                                 {formatGroceryQuantity(
                                   item.quantity_value,
                                   item.unit
@@ -430,14 +430,14 @@ export function GroceryListPage() {
                             <button
                               type="button"
                               onClick={() => openEditItem(item)}
-                              className="rounded-lg p-1.5 text-[#5A655E] hover:bg-[#EFF2EB] cursor-pointer"
+                              className="rounded-lg p-1.5 text-[#6E5260] hover:bg-[#F9EDF1] cursor-pointer"
                             >
                               <Edit3 className="h-3.5 w-3.5" />
                             </button>
                             <button
                               type="button"
                               onClick={() => handleDeleteItem(item)}
-                              className="rounded-lg p-1.5 text-[#5A655E] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                              className="rounded-lg p-1.5 text-[#6E5260] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -454,10 +454,10 @@ export function GroceryListPage() {
           {/* Purchased Items Section */}
           {purchasedItems.length > 0 && (
             <div className="space-y-3">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#5A655E]">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#6E5260]">
                 Purchased Items ({purchasedItems.length})
               </h3>
-              <Card className="divide-y divide-[#F0F2EC]">
+              <Card className="divide-y divide-[#F6E9EE]">
                 {purchasedItems.map((item) => (
                   <div
                     key={item.id}
@@ -467,11 +467,11 @@ export function GroceryListPage() {
                       <button
                         type="button"
                         onClick={() => handleTogglePurchased(item)}
-                        className="flex h-4 w-4 items-center justify-center rounded bg-[#3D6B57] text-white cursor-pointer"
+                        className="flex h-4 w-4 items-center justify-center rounded bg-[#BE4B76] text-white cursor-pointer"
                       >
                         <Check className="h-3 w-3" />
                       </button>
-                      <span className="text-sm text-[#7D8982] line-through">
+                      <span className="text-sm text-[#967986] line-through">
                         {item.item_name} —{' '}
                         {formatGroceryQuantity(item.quantity_value, item.unit)}
                       </span>
@@ -480,7 +480,7 @@ export function GroceryListPage() {
                     <button
                       type="button"
                       onClick={() => handleDeleteItem(item)}
-                      className="rounded-lg p-1.5 text-[#7D8982] hover:bg-red-50 hover:text-red-600 cursor-pointer no-print"
+                      className="rounded-lg p-1.5 text-[#967986] hover:bg-red-50 hover:text-red-600 cursor-pointer no-print"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

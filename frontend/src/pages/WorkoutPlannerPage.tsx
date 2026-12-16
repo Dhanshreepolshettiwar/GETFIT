@@ -476,10 +476,10 @@ export function WorkoutPlannerPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1D2420]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#291A21]">
             Workout Planner & Activity
           </h1>
-          <p className="text-sm text-[#6A766F]">
+          <p className="text-sm text-[#7D5E6D]">
             Plan weekly routines, track sets/reps/weights, and log daily steps
             manually.
           </p>
@@ -500,7 +500,7 @@ export function WorkoutPlannerPage() {
       </div>
 
       {/* Tabs */}
-      <div className="inline-flex flex-wrap rounded-xl bg-[#E9ECE4] p-1 gap-1">
+      <div className="inline-flex flex-wrap rounded-xl bg-[#F5E6EC] p-1 gap-1">
         {[
           { id: 'calendar', label: 'Weekly Workout Calendar' },
           { id: 'steps', label: 'Daily Steps & Walking' },
@@ -513,8 +513,8 @@ export function WorkoutPlannerPage() {
             onClick={() => setTab(t.id as any)}
             className={`rounded-lg px-3.5 py-1.5 text-sm font-medium cursor-pointer ${
               tab === t.id
-                ? 'bg-white text-[#1D2420] shadow-xs'
-                : 'text-[#5A655E] hover:text-[#1D2420]'
+                ? 'bg-white text-[#291A21] shadow-xs'
+                : 'text-[#6E5260] hover:text-[#291A21]'
             }`}
           >
             {t.label}
@@ -532,14 +532,14 @@ export function WorkoutPlannerPage() {
             return (
               <Card key={d.day} className="flex flex-col justify-between space-y-3">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-[#EEF0EA] pb-2">
-                    <h2 className="text-sm font-bold text-[#1D2420]">
+                  <div className="flex items-center justify-between border-b border-[#F5E8ED] pb-2">
+                    <h2 className="text-sm font-bold text-[#291A21]">
                       {d.label}
                     </h2>
                     <button
                       type="button"
                       onClick={() => openCreatePlanModal(d.day, false)}
-                      className="rounded-lg p-1 text-[#3D6B57] hover:bg-[#E8F0EC] cursor-pointer"
+                      className="rounded-lg p-1 text-[#BE4B76] hover:bg-[#FBEAF0] cursor-pointer"
                       title={`Add routine to ${d.label}`}
                     >
                       <Plus className="h-4 w-4" />
@@ -547,7 +547,7 @@ export function WorkoutPlannerPage() {
                   </div>
 
                   {dayPlans.length === 0 ? (
-                    <p className="text-xs text-[#86928B] py-3">
+                    <p className="text-xs text-[#9E828E] py-3">
                       Rest or unscheduled day.
                     </p>
                   ) : (
@@ -555,12 +555,12 @@ export function WorkoutPlannerPage() {
                       {dayPlans.map((wp) => (
                         <div
                           key={wp.id}
-                          className="rounded-xl border border-[#E3E7DE] bg-[#FAFBF8] p-3 space-y-2"
+                          className="rounded-xl border border-[#EEDCE3] bg-[#FFF9FB] p-3 space-y-2"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
                               <Badge tone="sage">{wp.category}</Badge>
-                              <p className="font-semibold text-sm text-[#1D2420] mt-1">
+                              <p className="font-semibold text-sm text-[#291A21] mt-1">
                                 {wp.title}
                               </p>
                             </div>
@@ -568,14 +568,14 @@ export function WorkoutPlannerPage() {
                               <button
                                 type="button"
                                 onClick={() => openEditPlanModal(wp)}
-                                className="p-1 text-[#5A655E] hover:bg-white rounded cursor-pointer"
+                                className="p-1 text-[#6E5260] hover:bg-white rounded cursor-pointer"
                               >
                                 <Edit3 className="h-3.5 w-3.5" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleDeletePlan(wp)}
-                                className="p-1 text-[#5A655E] hover:text-red-600 rounded cursor-pointer"
+                                className="p-1 text-[#6E5260] hover:text-red-600 rounded cursor-pointer"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -583,7 +583,7 @@ export function WorkoutPlannerPage() {
                           </div>
 
                           {wp.exercises.length > 0 && (
-                            <ul className="space-y-1 text-xs text-[#5A655E]">
+                            <ul className="space-y-1 text-xs text-[#6E5260]">
                               {wp.exercises.map((ex) => (
                                 <li key={ex.id}>
                                   • {ex.exercise_name}
@@ -625,22 +625,22 @@ export function WorkoutPlannerPage() {
           <Card className="lg:col-span-5 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-semibold text-[#1D2420]">
+                <h2 className="text-base font-semibold text-[#291A21]">
                   Daily Steps & Activity
                 </h2>
-                <p className="text-xs text-[#6A766F]">
+                <p className="text-xs text-[#7D5E6D]">
                   Manual entry — no smartwatch needed
                 </p>
               </div>
-              <Footprints className="h-5 w-5 text-[#3D6B57]" />
+              <Footprints className="h-5 w-5 text-[#BE4B76]" />
             </div>
 
-            <div className="rounded-xl bg-[#EFF6F2] p-4 space-y-2">
+            <div className="rounded-xl bg-[#FDF0F5] p-4 space-y-2">
               <div className="flex justify-between items-baseline">
-                <span className="text-2xl font-bold text-[#1D2420] tabular-nums">
+                <span className="text-2xl font-bold text-[#291A21] tabular-nums">
                   {stepsOverview.today_steps.toLocaleString()}
                 </span>
-                <span className="text-xs text-[#3D6B57] font-semibold">
+                <span className="text-xs text-[#BE4B76] font-semibold">
                   Target: {stepsOverview.target.toLocaleString()} steps
                 </span>
               </div>
@@ -648,7 +648,7 @@ export function WorkoutPlannerPage() {
                 value={stepsOverview.today_steps}
                 max={stepsOverview.target}
               />
-              <p className="text-xs text-[#5A655E] tabular-nums">
+              <p className="text-xs text-[#6E5260] tabular-nums">
                 Walking: {stepsOverview.today_duration_min} min •{' '}
                 {stepsOverview.today_distance_km} km on {stepsDate}
               </p>
@@ -722,31 +722,31 @@ export function WorkoutPlannerPage() {
 
           <div className="lg:col-span-7 space-y-5">
             <Card>
-              <h2 className="text-base font-semibold text-[#1D2420] mb-4">
+              <h2 className="text-base font-semibold text-[#291A21] mb-4">
                 Weekly Step Chart
               </h2>
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={stepsOverview.weekly_chart}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                     <XAxis
                       dataKey="date"
                       tickFormatter={formatShortDate}
-                      tick={{ fontSize: 11, fill: '#6A766F' }}
+                      tick={{ fontSize: 11, fill: '#7D5E6D' }}
                     />
-                    <YAxis tick={{ fontSize: 11, fill: '#6A766F' }} width={46} />
+                    <YAxis tick={{ fontSize: 11, fill: '#7D5E6D' }} width={46} />
                     <Tooltip
                       labelFormatter={(l: any) => formatDisplayDate(String(l))}
                     />
                     <ReferenceLine
                       y={stepsOverview.target}
-                      stroke="#3D6B57"
+                      stroke="#BE4B76"
                       strokeDasharray="4 4"
                     />
                     <Bar
                       dataKey="steps"
                       name="Steps"
-                      fill="#3D6B57"
+                      fill="#BE4B76"
                       radius={[6, 6, 0, 0]}
                     />
                   </BarChart>
@@ -755,15 +755,15 @@ export function WorkoutPlannerPage() {
             </Card>
 
             <Card>
-              <h2 className="text-base font-semibold text-[#1D2420] mb-3">
+              <h2 className="text-base font-semibold text-[#291A21] mb-3">
                 Activity History
               </h2>
               {stepsOverview.history.length === 0 ? (
-                <p className="text-sm text-[#7D8982]">
+                <p className="text-sm text-[#967986]">
                   No step entries recorded yet.
                 </p>
               ) : (
-                <div className="divide-y divide-[#F0F2EC]">
+                <div className="divide-y divide-[#F6E9EE]">
                   {stepsOverview.history.slice(0, 15).map((item) => (
                     <div
                       key={item.id}
@@ -772,11 +772,11 @@ export function WorkoutPlannerPage() {
                       <div>
                         <p className="text-sm font-semibold tabular-nums">
                           {item.steps.toLocaleString()} steps{' '}
-                          <span className="text-xs font-normal text-[#6A766F]">
+                          <span className="text-xs font-normal text-[#7D5E6D]">
                             • {item.log_date}
                           </span>
                         </p>
-                        <p className="text-xs text-[#6A766F]">
+                        <p className="text-xs text-[#7D5E6D]">
                           {item.walking_duration_min
                             ? `${item.walking_duration_min} min`
                             : ''}
@@ -801,14 +801,14 @@ export function WorkoutPlannerPage() {
                             );
                             setStepsNotes(item.notes || '');
                           }}
-                          className="rounded-lg p-1.5 text-[#5A655E] hover:bg-[#EFF2EB] cursor-pointer"
+                          className="rounded-lg p-1.5 text-[#6E5260] hover:bg-[#F9EDF1] cursor-pointer"
                         >
                           <Edit3 className="h-4 w-4" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteStep(item)}
-                          className="rounded-lg p-1.5 text-[#5A655E] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                          className="rounded-lg p-1.5 text-[#6E5260] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -827,7 +827,7 @@ export function WorkoutPlannerPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div className="lg:col-span-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#1D2420]">
+              <h2 className="text-base font-semibold text-[#291A21]">
                 Saved Workout Templates
               </h2>
               <Button
@@ -850,7 +850,7 @@ export function WorkoutPlannerPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <Badge tone="sage">{tpl.category}</Badge>
-                      <h3 className="text-base font-semibold text-[#1D2420] mt-1">
+                      <h3 className="text-base font-semibold text-[#291A21] mt-1">
                         {tpl.title}
                       </h3>
                     </div>
@@ -865,13 +865,13 @@ export function WorkoutPlannerPage() {
                       <button
                         type="button"
                         onClick={() => handleDeletePlan(tpl)}
-                        className="rounded-lg p-1.5 text-[#6A766F] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                        className="rounded-lg p-1.5 text-[#7D5E6D] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
-                  <ul className="text-xs text-[#5A655E] space-y-1">
+                  <ul className="text-xs text-[#6E5260] space-y-1">
                     {tpl.exercises.map((e) => (
                       <li key={e.id}>
                         • {e.exercise_name} ({e.muscle_group})
@@ -885,7 +885,7 @@ export function WorkoutPlannerPage() {
 
           <div className="lg:col-span-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#1D2420]">
+              <h2 className="text-base font-semibold text-[#291A21]">
                 Beginner Exercise Library ({exercises.length})
               </h2>
               <Button
@@ -897,11 +897,11 @@ export function WorkoutPlannerPage() {
                 Custom Exercise
               </Button>
             </div>
-            <Card className="max-h-[520px] overflow-y-auto divide-y divide-[#F0F2EC]">
+            <Card className="max-h-[520px] overflow-y-auto divide-y divide-[#F6E9EE]">
               {exercises.map((ex) => (
                 <div key={ex.id} className="py-3 first:pt-0 last:pb-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-semibold text-[#1D2420]">
+                    <span className="text-sm font-semibold text-[#291A21]">
                       {ex.name}
                     </span>
                     <Badge tone="neutral">{ex.category}</Badge>
@@ -909,7 +909,7 @@ export function WorkoutPlannerPage() {
                     {ex.is_custom && <Badge tone="blue">Custom</Badge>}
                   </div>
                   {ex.instructions && (
-                    <p className="text-xs text-[#6A766F] mt-1">
+                    <p className="text-xs text-[#7D5E6D] mt-1">
                       {ex.instructions}
                     </p>
                   )}
@@ -926,18 +926,18 @@ export function WorkoutPlannerPage() {
           <Card className="lg:col-span-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-semibold text-[#1D2420]">
+                <h2 className="text-base font-semibold text-[#291A21]">
                   Exercise Progress
                 </h2>
-                <p className="text-xs text-[#6A766F]">
+                <p className="text-xs text-[#7D5E6D]">
                   Track weight and reps over time
                 </p>
               </div>
-              <TrendingUp className="h-5 w-5 text-[#3D6B57]" />
+              <TrendingUp className="h-5 w-5 text-[#BE4B76]" />
             </div>
 
             {progressData.tracked_exercises.length === 0 ? (
-              <p className="text-sm text-[#7D8982]">
+              <p className="text-sm text-[#967986]">
                 Log a workout containing exercises to chart strength/weight
                 progression.
               </p>
@@ -957,19 +957,19 @@ export function WorkoutPlannerPage() {
                 <div className="h-56">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={progressData.entries}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                       <XAxis
                         dataKey="log_date"
                         tickFormatter={formatShortDate}
-                        tick={{ fontSize: 11, fill: '#6A766F' }}
+                        tick={{ fontSize: 11, fill: '#7D5E6D' }}
                       />
-                      <YAxis tick={{ fontSize: 11, fill: '#6A766F' }} width={40} />
+                      <YAxis tick={{ fontSize: 11, fill: '#7D5E6D' }} width={40} />
                       <Tooltip />
                       <Line
                         type="monotone"
                         dataKey="weight_kg"
                         name="Weight (kg)"
-                        stroke="#3D6B57"
+                        stroke="#BE4B76"
                         strokeWidth={2.5}
                       />
                     </LineChart>
@@ -980,15 +980,15 @@ export function WorkoutPlannerPage() {
           </Card>
 
           <Card className="lg:col-span-6 space-y-3">
-            <h2 className="text-base font-semibold text-[#1D2420]">
+            <h2 className="text-base font-semibold text-[#291A21]">
               Recent Workout Logs ({logs.length})
             </h2>
             {logs.length === 0 ? (
-              <p className="text-sm text-[#7D8982]">
+              <p className="text-sm text-[#967986]">
                 No workouts logged yet.
               </p>
             ) : (
-              <div className="divide-y divide-[#F0F2EC]">
+              <div className="divide-y divide-[#F6E9EE]">
                 {logs.map((log) => (
                   <div
                     key={log.id}
@@ -1005,16 +1005,16 @@ export function WorkoutPlannerPage() {
                             {log.completed ? 'Completed' : 'Incomplete'}
                           </Badge>
                         </button>
-                        <span className="font-semibold text-sm text-[#1D2420]">
+                        <span className="font-semibold text-sm text-[#291A21]">
                           {log.title}
                         </span>
                       </div>
-                      <p className="text-xs text-[#6A766F] mt-1">
+                      <p className="text-xs text-[#7D5E6D] mt-1">
                         {log.log_date} • {log.category}
                         {log.duration_min ? ` • ${log.duration_min} min` : ''}
                       </p>
                       {log.exercises.length > 0 && (
-                        <p className="text-xs text-[#5A655E] mt-1">
+                        <p className="text-xs text-[#6E5260] mt-1">
                           {log.exercises
                             .map(
                               (e) =>
@@ -1029,7 +1029,7 @@ export function WorkoutPlannerPage() {
                     <button
                       type="button"
                       onClick={() => handleDeleteWorkoutLog(log)}
-                      className="rounded-lg p-1.5 text-[#5A655E] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                      className="rounded-lg p-1.5 text-[#6E5260] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -1092,9 +1092,9 @@ export function WorkoutPlannerPage() {
             </Select>
           )}
 
-          <div className="rounded-xl border border-[#E3E7DE] bg-[#FAFBF8] p-3.5 space-y-3">
+          <div className="rounded-xl border border-[#EEDCE3] bg-[#FFF9FB] p-3.5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wide text-[#5A655E]">
+              <span className="text-xs font-semibold uppercase tracking-wide text-[#6E5260]">
                 Exercises ({draftExercises.length})
               </span>
               <select
@@ -1104,7 +1104,7 @@ export function WorkoutPlannerPage() {
                   e.target.value = '';
                 }}
                 defaultValue=""
-                className="rounded-xl border border-[#DCE0D6] bg-white px-3 py-1.5 text-xs"
+                className="rounded-xl border border-[#E9D2DB] bg-white px-3 py-1.5 text-xs"
               >
                 <option value="">+ Add from exercise library...</option>
                 {exercises.map((ex) => (
@@ -1118,12 +1118,12 @@ export function WorkoutPlannerPage() {
             {draftExercises.map((de, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-[#E3E7DE] bg-white p-3 space-y-2"
+                className="rounded-xl border border-[#EEDCE3] bg-white p-3 space-y-2"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-[#1D2420]">
+                  <span className="text-sm font-semibold text-[#291A21]">
                     {de.exercise_name}{' '}
-                    <span className="text-xs font-normal text-[#6A766F]">
+                    <span className="text-xs font-normal text-[#7D5E6D]">
                       ({de.muscle_group})
                     </span>
                   </span>
@@ -1263,9 +1263,9 @@ export function WorkoutPlannerPage() {
             ))}
           </Select>
 
-          <div className="rounded-xl border border-[#E3E7DE] bg-[#FAFBF8] p-3.5 space-y-2.5">
+          <div className="rounded-xl border border-[#EEDCE3] bg-[#FFF9FB] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-[#5A655E]">
+              <span className="text-xs font-semibold uppercase text-[#6E5260]">
                 Actual Exercise Performance
               </span>
               <select
@@ -1275,7 +1275,7 @@ export function WorkoutPlannerPage() {
                   e.target.value = '';
                 }}
                 defaultValue=""
-                className="rounded-xl border border-[#DCE0D6] bg-white px-3 py-1.5 text-xs"
+                className="rounded-xl border border-[#E9D2DB] bg-white px-3 py-1.5 text-xs"
               >
                 <option value="">+ Add exercise...</option>
                 {exercises.map((ex) => (
@@ -1288,7 +1288,7 @@ export function WorkoutPlannerPage() {
             {logExercises.map((le, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-[#E3E7DE] bg-white p-3 space-y-2"
+                className="rounded-xl border border-[#EEDCE3] bg-white p-3 space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold">

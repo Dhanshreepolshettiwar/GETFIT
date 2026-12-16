@@ -154,10 +154,10 @@ export function HabitsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1D2420]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#291A21]">
             Daily Habits Tracker
           </h1>
-          <p className="text-sm text-[#6A766F]">
+          <p className="text-sm text-[#7D5E6D]">
             Build consistent wellness routines with streaks and weekly completion
             tracking.
           </p>
@@ -167,7 +167,7 @@ export function HabitsPage() {
             type="date"
             value={date}
             onChange={(e) => e.target.value && setDate(e.target.value)}
-            className="rounded-xl border border-[#DCE0D6] bg-white px-3 py-2 text-xs font-medium"
+            className="rounded-xl border border-[#E9D2DB] bg-white px-3 py-2 text-xs font-medium"
           />
           <Button size="sm" onClick={openCreateModal}>
             <Plus className="h-4 w-4" />
@@ -179,10 +179,10 @@ export function HabitsPage() {
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="p-4">
-          <p className="text-xs font-medium text-[#6A766F]">
+          <p className="text-xs font-medium text-[#7D5E6D]">
             Completed on {date}
           </p>
-          <p className="mt-1 text-2xl font-bold text-[#1D2420] tabular-nums">
+          <p className="mt-1 text-2xl font-bold text-[#291A21] tabular-nums">
             {completedCount} / {totalCount}
           </p>
           <div className="mt-2">
@@ -191,21 +191,21 @@ export function HabitsPage() {
         </Card>
 
         <Card className="p-4">
-          <p className="text-xs font-medium text-[#6A766F]">
+          <p className="text-xs font-medium text-[#7D5E6D]">
             7-Day Completion Rate
           </p>
-          <p className="mt-1 text-2xl font-bold text-[#3D6B57] tabular-nums">
+          <p className="mt-1 text-2xl font-bold text-[#BE4B76] tabular-nums">
             {weeklyPct}%
           </p>
-          <p className="text-xs text-[#7D8982] mt-1">
+          <p className="text-xs text-[#967986] mt-1">
             Across all active habits
           </p>
         </Card>
 
         <Card className="p-4 flex items-center justify-between">
           <div>
-            <p className="text-xs font-medium text-[#6A766F]">Top Streak</p>
-            <p className="mt-1 text-2xl font-bold text-[#1D2420] tabular-nums">
+            <p className="text-xs font-medium text-[#7D5E6D]">Top Streak</p>
+            <p className="mt-1 text-2xl font-bold text-[#291A21] tabular-nums">
               {habits.length > 0
                 ? Math.max(...habits.map((h) => h.current_streak))
                 : 0}{' '}
@@ -237,7 +237,7 @@ export function HabitsPage() {
           }
         />
       ) : (
-        <Card className="divide-y divide-[#F0F2EC]">
+        <Card className="divide-y divide-[#F6E9EE]">
           {habits.map((habit) => (
             <div
               key={habit.id}
@@ -251,9 +251,9 @@ export function HabitsPage() {
                   aria-label={`Toggle ${habit.title}`}
                 >
                   {habit.completed_today ? (
-                    <CheckCircle2 className="h-6 w-6 text-[#3D6B57]" />
+                    <CheckCircle2 className="h-6 w-6 text-[#BE4B76]" />
                   ) : (
-                    <Circle className="h-6 w-6 text-[#A3AEA7] hover:text-[#3D6B57]" />
+                    <Circle className="h-6 w-6 text-[#BFA4AF] hover:text-[#BE4B76]" />
                   )}
                 </button>
                 <div className="min-w-0">
@@ -261,8 +261,8 @@ export function HabitsPage() {
                     <span
                       className={`font-semibold text-sm ${
                         habit.completed_today
-                          ? 'line-through text-[#7D8982]'
-                          : 'text-[#1D2420]'
+                          ? 'line-through text-[#967986]'
+                          : 'text-[#291A21]'
                       }`}
                     >
                       {habit.title}
@@ -273,7 +273,7 @@ export function HabitsPage() {
                     </Badge>
                   </div>
                   {habit.description && (
-                    <p className="text-xs text-[#6A766F] mt-0.5">
+                    <p className="text-xs text-[#7D5E6D] mt-0.5">
                       {habit.description}
                     </p>
                   )}
@@ -291,15 +291,15 @@ export function HabitsPage() {
                         title={`${d}: ${done ? 'Completed' : 'Not completed'}`}
                         className={`h-6 w-6 rounded-md text-[10px] font-semibold flex items-center justify-center ${
                           done
-                            ? 'bg-[#3D6B57] text-white'
-                            : 'bg-[#EFF2EB] text-[#7D8982]'
+                            ? 'bg-[#BE4B76] text-white'
+                            : 'bg-[#F9EDF1] text-[#967986]'
                         }`}
                       >
                         {d.slice(8)}
                       </div>
                     );
                   })}
-                  <span className="ml-2 text-xs font-semibold text-[#5A655E] tabular-nums w-9 text-right">
+                  <span className="ml-2 text-xs font-semibold text-[#6E5260] tabular-nums w-9 text-right">
                     {habit.weekly_completion_pct}%
                   </span>
                 </div>
@@ -308,14 +308,14 @@ export function HabitsPage() {
                   <button
                     type="button"
                     onClick={() => openEditModal(habit)}
-                    className="rounded-lg p-1.5 text-[#5A655E] hover:bg-[#EFF2EB] cursor-pointer"
+                    className="rounded-lg p-1.5 text-[#6E5260] hover:bg-[#F9EDF1] cursor-pointer"
                   >
                     <Edit3 className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(habit)}
-                    className="rounded-lg p-1.5 text-[#5A655E] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                    className="rounded-lg p-1.5 text-[#6E5260] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

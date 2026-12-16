@@ -42,22 +42,22 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#E3E7DE] bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-2xl border border-[#EEDCE3] bg-white p-6 shadow-xl">
             <div className="flex items-start gap-3">
               <div
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                   state.danger !== false
                     ? 'bg-red-50 text-red-600'
-                    : 'bg-[#E8F0EC] text-[#3D6B57]'
+                    : 'bg-[#FBEAF0] text-[#BE4B76]'
                 }`}
               >
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div className="flex-1">
-                <h3 className="text-base font-semibold text-[#1D2420]">
+                <h3 className="text-base font-semibold text-[#291A21]">
                   {state.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-[#5A655E] leading-relaxed">
+                <p className="mt-1.5 text-sm text-[#6E5260] leading-relaxed">
                   {state.message}
                 </p>
               </div>
@@ -66,7 +66,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => handleClose(false)}
-                className="rounded-xl border border-[#DCE0D6] bg-white px-4 py-2 text-sm font-medium text-[#3A433E] hover:bg-[#F4F5F0]"
+                className="rounded-xl border border-[#E9D2DB] bg-white px-4 py-2 text-sm font-medium text-[#4E3742] hover:bg-[#FAF0F4]"
               >
                 {state.cancelLabel || 'Cancel'}
               </button>
@@ -76,7 +76,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                 className={`rounded-xl px-4 py-2 text-sm font-medium text-white ${
                   state.danger !== false
                     ? 'bg-red-600 hover:bg-red-700'
-                    : 'bg-[#3D6B57] hover:bg-[#315746]'
+                    : 'bg-[#BE4B76] hover:bg-[#a33b62]'
                 }`}
               >
                 {state.confirmLabel || 'Delete'}
