@@ -264,10 +264,10 @@ export function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#1D2420]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#291A21]">
           Settings & Personalisation
         </h1>
-        <p className="text-sm text-[#6A766F]">
+        <p className="text-sm text-[#7D5E6D]">
           Customize your profile, dietary preferences, food exclusions, daily
           targets, and privacy controls.
         </p>
@@ -276,7 +276,7 @@ export function SettingsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Profile & Dietary Preferences */}
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420] mb-4">
+          <h2 className="text-base font-semibold text-[#291A21] mb-4">
             Profile & Dietary Preferences
           </h2>
           <form onSubmit={handleSaveProfile} className="space-y-4">
@@ -346,7 +346,7 @@ export function SettingsPage() {
             </Select>
 
             <div className="space-y-2">
-              <span className="block text-xs font-semibold uppercase tracking-wide text-[#5A655E]">
+              <span className="block text-xs font-semibold uppercase tracking-wide text-[#6E5260]">
                 Food Exclusions (Respected by Meal Swaps)
               </span>
               <div className="flex gap-2">
@@ -361,7 +361,7 @@ export function SettingsPage() {
                     }
                   }}
                   placeholder="e.g. soya, mushroom, peanuts"
-                  className="flex-1 rounded-xl border border-[#DCE0D6] bg-white px-3 py-2 text-sm"
+                  className="flex-1 rounded-xl border border-[#E9D2DB] bg-white px-3 py-2 text-sm"
                 />
                 <Button
                   type="button"
@@ -377,7 +377,7 @@ export function SettingsPage() {
                   {exclusions.map((ex) => (
                     <span
                       key={ex}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF2EB] px-3 py-1 text-xs font-medium text-[#2F3A34]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#F9EDF1] px-3 py-1 text-xs font-medium text-[#49343E]"
                     >
                       {ex}
                       <button
@@ -404,7 +404,7 @@ export function SettingsPage() {
 
         {/* Nutrition & Activity Targets */}
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420] mb-4">
+          <h2 className="text-base font-semibold text-[#291A21] mb-4">
             Personal Targets & Units
           </h2>
           <form onSubmit={handleSaveTargets} className="space-y-4">
@@ -523,7 +523,7 @@ export function SettingsPage() {
       {/* Security & Access Controls */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420] mb-4">
+          <h2 className="text-base font-semibold text-[#291A21] mb-4">
             Account Security
           </h2>
           <form onSubmit={handleChangePassword} className="space-y-3.5">
@@ -552,8 +552,8 @@ export function SettingsPage() {
           <Card className="space-y-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Shield className="h-4 w-4 text-[#3D6B57]" />
-                <h2 className="text-base font-semibold text-[#1D2420]">
+                <Shield className="h-4 w-4 text-[#BE4B76]" />
+                <h2 className="text-base font-semibold text-[#291A21]">
                   Owner Privacy & Multi-User Controls
                 </h2>
               </div>
@@ -564,12 +564,12 @@ export function SettingsPage() {
               </Badge>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-[#E3E7DE] bg-[#FAFBF8] p-3.5">
+            <div className="flex items-center justify-between rounded-xl border border-[#EEDCE3] bg-[#FFF9FB] p-3.5">
               <div>
-                <p className="text-sm font-medium text-[#1D2420]">
+                <p className="text-sm font-medium text-[#291A21]">
                   Allow Public Registration
                 </p>
-                <p className="text-xs text-[#6A766F]">
+                <p className="text-xs text-[#7D5E6D]">
                   Keep disabled unless you want anyone with the URL to register.
                 </p>
               </div>
@@ -584,9 +584,9 @@ export function SettingsPage() {
 
             <form
               onSubmit={handleCreateMember}
-              className="space-y-3 border-t border-[#EEF0EA] pt-4"
+              className="space-y-3 border-t border-[#F5E8ED] pt-4"
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#5A655E] flex items-center gap-1.5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#6E5260] flex items-center gap-1.5">
                 <UserPlus className="h-3.5 w-3.5" />
                 Add Isolated Private Member Account
               </p>
@@ -619,8 +619,8 @@ export function SettingsPage() {
             </form>
 
             {managedUsers.length > 0 && (
-              <div className="border-t border-[#EEF0EA] pt-3 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#5A655E]">
+              <div className="border-t border-[#F5E8ED] pt-3 space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#6E5260]">
                   Users ({managedUsers.length})
                 </p>
                 {managedUsers.map((u) => (
@@ -629,10 +629,10 @@ export function SettingsPage() {
                     className="flex items-center justify-between text-xs py-1.5"
                   >
                     <div>
-                      <span className="font-semibold text-[#1D2420]">
+                      <span className="font-semibold text-[#291A21]">
                         {u.name}
                       </span>{' '}
-                      <span className="text-[#6A766F]">({u.email})</span>
+                      <span className="text-[#7D5E6D]">({u.email})</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Badge tone="neutral">{u.role}</Badge>
@@ -640,7 +640,7 @@ export function SettingsPage() {
                         <button
                           type="button"
                           onClick={() => handleToggleUserStatus(u)}
-                          className="text-[#3D6B57] font-medium hover:underline cursor-pointer"
+                          className="text-[#BE4B76] font-medium hover:underline cursor-pointer"
                         >
                           {u.is_active ? 'Disable' : 'Enable'}
                         </button>

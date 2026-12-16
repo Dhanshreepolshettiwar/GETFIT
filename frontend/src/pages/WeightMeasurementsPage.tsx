@@ -215,17 +215,17 @@ export function WeightMeasurementsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#1D2420]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#291A21]">
           Weight & Body Measurements
         </h1>
-        <p className="text-sm text-[#6A766F]">
+        <p className="text-sm text-[#7D5E6D]">
           Focus on weekly average trends and circumference progress rather than
           single-day shifts.
         </p>
       </div>
 
       {/* Calming scientific guidance banner */}
-      <div className="flex items-start gap-2.5 rounded-2xl border border-[#D4E1D9] bg-[#F1F6F3] px-4 py-3 text-xs text-[#2D5242]">
+      <div className="flex items-start gap-2.5 rounded-2xl border border-[#F0CAD8] bg-[#FDF1F5] px-4 py-3 text-xs text-[#6E2140]">
         <Info className="h-4 w-4 shrink-0 mt-0.5" />
         <span>
           Daily body weight naturally fluctuates by 0.5–1.5 kg from hydration,
@@ -237,25 +237,25 @@ export function WeightMeasurementsPage() {
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-4">
-          <p className="text-xs font-medium text-[#6A766F]">Latest Weight</p>
-          <p className="mt-1 text-2xl font-bold text-[#1D2420] tabular-nums">
+          <p className="text-xs font-medium text-[#7D5E6D]">Latest Weight</p>
+          <p className="mt-1 text-2xl font-bold text-[#291A21] tabular-nums">
             {data.current_weight_kg !== null ? `${data.current_weight_kg} kg` : '—'}
           </p>
-          <p className="text-xs text-[#7D8982] mt-1">
+          <p className="text-xs text-[#967986] mt-1">
             Goal: {data.goal_weight_kg !== null ? `${data.goal_weight_kg} kg` : 'Not set'}
           </p>
         </Card>
 
         <Card className="p-4">
-          <p className="text-xs font-medium text-[#6A766F]">
+          <p className="text-xs font-medium text-[#7D5E6D]">
             Current Week Average
           </p>
-          <p className="mt-1 text-2xl font-bold text-[#3D6B57] tabular-nums">
+          <p className="mt-1 text-2xl font-bold text-[#BE4B76] tabular-nums">
             {data.current_week_avg_kg !== null
               ? `${data.current_week_avg_kg} kg`
               : '—'}
           </p>
-          <p className="text-xs text-[#7D8982] mt-1">
+          <p className="text-xs text-[#967986] mt-1">
             {data.weekly_trend_delta_kg !== null
               ? `vs last week: ${data.weekly_trend_delta_kg > 0 ? '+' : ''}${
                   data.weekly_trend_delta_kg
@@ -265,15 +265,15 @@ export function WeightMeasurementsPage() {
         </Card>
 
         <Card className="p-4">
-          <p className="text-xs font-medium text-[#6A766F]">
+          <p className="text-xs font-medium text-[#7D5E6D]">
             30-Day Average
           </p>
-          <p className="mt-1 text-2xl font-bold text-[#1D2420] tabular-nums">
+          <p className="mt-1 text-2xl font-bold text-[#291A21] tabular-nums">
             {data.monthly_summary.recent_30d_avg_kg !== null
               ? `${data.monthly_summary.recent_30d_avg_kg} kg`
               : '—'}
           </p>
-          <p className="text-xs text-[#7D8982] mt-1">
+          <p className="text-xs text-[#967986] mt-1">
             {data.monthly_summary.delta_kg !== null
               ? `vs prior 30d: ${data.monthly_summary.delta_kg > 0 ? '+' : ''}${
                   data.monthly_summary.delta_kg
@@ -283,10 +283,10 @@ export function WeightMeasurementsPage() {
         </Card>
 
         <Card className="p-4">
-          <p className="text-xs font-medium text-[#6A766F]">
+          <p className="text-xs font-medium text-[#7D5E6D]">
             Latest Measurements
           </p>
-          <div className="mt-1.5 text-xs space-y-0.5 text-[#2F3A34] tabular-nums">
+          <div className="mt-1.5 text-xs space-y-0.5 text-[#49343E] tabular-nums">
             <p>Waist: {renderDelta(latestM?.waist_cm ?? null, baseM?.waist_cm ?? null)}</p>
             <p>Hip: {renderDelta(latestM?.hip_cm ?? null, baseM?.hip_cm ?? null)}</p>
             <p>
@@ -300,8 +300,8 @@ export function WeightMeasurementsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <Card className="lg:col-span-4">
           <div className="flex items-center gap-2 mb-4">
-            <Scale className="h-4 w-4 text-[#3D6B57]" />
-            <h2 className="text-base font-semibold text-[#1D2420]">
+            <Scale className="h-4 w-4 text-[#BE4B76]" />
+            <h2 className="text-base font-semibold text-[#291A21]">
               Record Weight / Measurements
             </h2>
           </div>
@@ -368,27 +368,27 @@ export function WeightMeasurementsPage() {
 
         <div className="lg:col-span-8 space-y-5">
           <Card>
-            <h2 className="text-base font-semibold text-[#1D2420] mb-1">
+            <h2 className="text-base font-semibold text-[#291A21] mb-1">
               Weight Trend Chart
             </h2>
-            <p className="text-xs text-[#6A766F] mb-4">Daily weigh-ins (kg)</p>
+            <p className="text-xs text-[#7D5E6D] mb-4">Daily weigh-ins (kg)</p>
             {dailyChart.length === 0 ? (
-              <div className="h-52 flex items-center justify-center text-sm text-[#7D8982]">
+              <div className="h-52 flex items-center justify-center text-sm text-[#967986]">
                 Log your first weight entry to visualize the trend.
               </div>
             ) : (
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={dailyChart}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                     <XAxis
                       dataKey="log_date"
                       tickFormatter={formatShortDate}
-                      tick={{ fontSize: 11, fill: '#6A766F' }}
+                      tick={{ fontSize: 11, fill: '#7D5E6D' }}
                     />
                     <YAxis
                       domain={['dataMin - 1', 'dataMax + 1']}
-                      tick={{ fontSize: 11, fill: '#6A766F' }}
+                      tick={{ fontSize: 11, fill: '#7D5E6D' }}
                       width={44}
                     />
                     <Tooltip
@@ -398,7 +398,7 @@ export function WeightMeasurementsPage() {
                     <Line
                       type="monotone"
                       dataKey="weight_kg"
-                      stroke="#3D6B57"
+                      stroke="#BE4B76"
                       strokeWidth={2.5}
                       dot={{ r: 3.5 }}
                     />
@@ -409,14 +409,14 @@ export function WeightMeasurementsPage() {
           </Card>
 
           <Card>
-            <h2 className="text-base font-semibold text-[#1D2420] mb-1">
+            <h2 className="text-base font-semibold text-[#291A21] mb-1">
               Weekly Average Weight
             </h2>
-            <p className="text-xs text-[#6A766F] mb-4">
+            <p className="text-xs text-[#7D5E6D] mb-4">
               Smoothed week-by-week averages
             </p>
             {data.weekly_averages.length === 0 ? (
-              <p className="text-sm text-[#7D8982]">
+              <p className="text-sm text-[#967986]">
                 Weekly averages appear as you log weight entries.
               </p>
             ) : (
@@ -424,12 +424,12 @@ export function WeightMeasurementsPage() {
                 {data.weekly_averages.slice(-8).map((wa) => (
                   <div
                     key={wa.week_start}
-                    className="rounded-xl border border-[#EEF0EA] bg-[#FAFBF8] p-3"
+                    className="rounded-xl border border-[#F5E8ED] bg-[#FFF9FB] p-3"
                   >
-                    <p className="text-[11px] text-[#6A766F]">
+                    <p className="text-[11px] text-[#7D5E6D]">
                       Week of {formatShortDate(wa.week_start)}
                     </p>
-                    <p className="text-base font-bold text-[#1D2420] tabular-nums mt-0.5">
+                    <p className="text-base font-bold text-[#291A21] tabular-nums mt-0.5">
                       {wa.avg_weight_kg} kg
                     </p>
                     <Badge tone="neutral">{wa.entries_count} entries</Badge>
@@ -444,27 +444,27 @@ export function WeightMeasurementsPage() {
       {/* History Tables */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420] mb-3">
+          <h2 className="text-base font-semibold text-[#291A21] mb-3">
             Weight History ({data.weights.length})
           </h2>
           {data.weights.length === 0 ? (
-            <p className="text-sm text-[#7D8982]">No weight logs yet.</p>
+            <p className="text-sm text-[#967986]">No weight logs yet.</p>
           ) : (
-            <div className="divide-y divide-[#F0F2EC]">
+            <div className="divide-y divide-[#F6E9EE]">
               {data.weights.map((w) => (
                 <div
                   key={w.id}
                   className="flex items-center justify-between py-2.5"
                 >
                   <div>
-                    <p className="text-sm font-semibold text-[#1D2420] tabular-nums">
+                    <p className="text-sm font-semibold text-[#291A21] tabular-nums">
                       {w.weight_kg} kg{' '}
-                      <span className="text-xs font-normal text-[#6A766F]">
+                      <span className="text-xs font-normal text-[#7D5E6D]">
                         • {w.log_date}
                       </span>
                     </p>
                     {w.notes && (
-                      <p className="text-xs text-[#7D8982]">{w.notes}</p>
+                      <p className="text-xs text-[#967986]">{w.notes}</p>
                     )}
                   </div>
                   <div className="flex items-center gap-1">
@@ -476,14 +476,14 @@ export function WeightMeasurementsPage() {
                         setEditWVal(String(w.weight_kg));
                         setEditWNotes(w.notes || '');
                       }}
-                      className="rounded-lg p-1.5 text-[#5A655E] hover:bg-[#EFF2EB] cursor-pointer"
+                      className="rounded-lg p-1.5 text-[#6E5260] hover:bg-[#F9EDF1] cursor-pointer"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDeleteWeight(w)}
-                      className="rounded-lg p-1.5 text-[#5A655E] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                      className="rounded-lg p-1.5 text-[#6E5260] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -495,25 +495,25 @@ export function WeightMeasurementsPage() {
         </Card>
 
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420] mb-3">
+          <h2 className="text-base font-semibold text-[#291A21] mb-3">
             Body Measurements History ({data.measurements.length})
           </h2>
           {data.measurements.length === 0 ? (
-            <p className="text-sm text-[#7D8982]">
+            <p className="text-sm text-[#967986]">
               No body measurements recorded yet.
             </p>
           ) : (
-            <div className="divide-y divide-[#F0F2EC]">
+            <div className="divide-y divide-[#F6E9EE]">
               {data.measurements.map((m) => (
                 <div
                   key={m.id}
                   className="flex items-center justify-between py-2.5"
                 >
                   <div>
-                    <p className="text-xs font-semibold text-[#6A766F]">
+                    <p className="text-xs font-semibold text-[#7D5E6D]">
                       {m.log_date}
                     </p>
-                    <p className="text-xs text-[#1D2420] tabular-nums mt-0.5">
+                    <p className="text-xs text-[#291A21] tabular-nums mt-0.5">
                       Waist: {m.waist_cm ?? '—'} cm • Hip: {m.hip_cm ?? '—'} cm
                       • Thigh: {m.thigh_cm ?? '—'} cm • Arm: {m.arm_cm ?? '—'}{' '}
                       cm
@@ -530,14 +530,14 @@ export function WeightMeasurementsPage() {
                         setEditThigh(m.thigh_cm !== null ? String(m.thigh_cm) : '');
                         setEditArm(m.arm_cm !== null ? String(m.arm_cm) : '');
                       }}
-                      className="rounded-lg p-1.5 text-[#5A655E] hover:bg-[#EFF2EB] cursor-pointer"
+                      className="rounded-lg p-1.5 text-[#6E5260] hover:bg-[#F9EDF1] cursor-pointer"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDeleteMeasurement(m)}
-                      className="rounded-lg p-1.5 text-[#5A655E] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                      className="rounded-lg p-1.5 text-[#6E5260] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

@@ -210,9 +210,9 @@ export function CustomFoodModal({
           </Select>
         </div>
 
-        <div className="rounded-xl border border-[#E3E7DE] bg-[#FAFBF8] p-4 space-y-3">
+        <div className="rounded-xl border border-[#EEDCE3] bg-[#FFF9FB] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#4C5851]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#5E4450]">
               Nutrition Per Reference Weight
             </p>
             <Badge tone={isEstimated ? 'amber' : 'sage'}>
@@ -283,12 +283,12 @@ export function CustomFoodModal({
               placeholder="Optional"
             />
           </div>
-          <label className="flex items-center gap-2 text-xs text-[#5A655E] pt-1 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-[#6E5260] pt-1 cursor-pointer">
             <input
               type="checkbox"
               checked={isEstimated}
               onChange={(e) => setIsEstimated(e.target.checked)}
-              className="rounded border-[#C8CFC4] text-[#3D6B57]"
+              className="rounded border-[#E6CBD5] text-[#BE4B76]"
             />
             Mark values as estimated (useful if recipe varies)
           </label>

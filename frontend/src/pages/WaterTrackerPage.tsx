@@ -156,10 +156,10 @@ export function WaterTrackerPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1D2420]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#291A21]">
             Water Tracker
           </h1>
-          <p className="text-sm text-[#6A766F]">
+          <p className="text-sm text-[#7D5E6D]">
             Stay hydrated with quick logging and customizable daily targets.
           </p>
         </div>
@@ -167,7 +167,7 @@ export function WaterTrackerPage() {
           type="date"
           value={date}
           onChange={(e) => e.target.value && setDate(e.target.value)}
-          className="rounded-xl border border-[#DCE0D6] bg-white px-3 py-2 text-xs font-medium self-start"
+          className="rounded-xl border border-[#E9D2DB] bg-white px-3 py-2 text-xs font-medium self-start"
         />
       </div>
 
@@ -175,14 +175,14 @@ export function WaterTrackerPage() {
         <Card className="lg:col-span-5 space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-semibold text-[#1D2420]">
+              <h2 className="text-base font-semibold text-[#291A21]">
                 {formatDisplayDate(date)}
               </h2>
-              <p className="text-xs text-[#6A766F]">
+              <p className="text-xs text-[#7D5E6D]">
                 Target: {targetMl} ml ({pct}%)
               </p>
             </div>
-            <Droplets className="h-5 w-5 text-[#4A8594]" />
+            <Droplets className="h-5 w-5 text-[#5E8CA6]" />
           </div>
 
           <div className="flex justify-center py-2">
@@ -191,16 +191,16 @@ export function WaterTrackerPage() {
               max={targetMl}
               size={140}
               strokeWidth={11}
-              color="#4A8594"
+              color="#5E8CA6"
               centerLabel={`${totalMl} ml`}
               centerSub={`of ${targetMl} ml`}
             />
           </div>
 
-          <ProgressBar value={totalMl} max={targetMl} color="#4A8594" />
+          <ProgressBar value={totalMl} max={targetMl} color="#5E8CA6" />
 
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#5A655E]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#6E5260]">
               Quick Add
             </p>
             <div className="grid grid-cols-3 gap-2">
@@ -218,7 +218,7 @@ export function WaterTrackerPage() {
 
           <form
             onSubmit={handleCustomSubmit}
-            className="space-y-3 pt-3 border-t border-[#EEF0EA]"
+            className="space-y-3 pt-3 border-t border-[#F5E8ED]"
           >
             <div className="grid grid-cols-2 gap-3">
               <Input
@@ -248,10 +248,10 @@ export function WaterTrackerPage() {
           <Card>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
-                <h2 className="text-base font-semibold text-[#1D2420]">
+                <h2 className="text-base font-semibold text-[#291A21]">
                   Weekly Water Intake
                 </h2>
-                <p className="text-xs text-[#6A766F]">Last 7 days (ml)</p>
+                <p className="text-xs text-[#7D5E6D]">Last 7 days (ml)</p>
               </div>
               <form
                 onSubmit={handleUpdateTarget}
@@ -263,7 +263,7 @@ export function WaterTrackerPage() {
                   max="10000"
                   value={targetInput}
                   onChange={(e) => setTargetInput(e.target.value)}
-                  className="w-24 rounded-xl border border-[#DCE0D6] px-2.5 py-1.5 text-xs tabular-nums"
+                  className="w-24 rounded-xl border border-[#E9D2DB] px-2.5 py-1.5 text-xs tabular-nums"
                   aria-label="Daily water target in ml"
                 />
                 <Button type="submit" size="sm" variant="outline">
@@ -274,25 +274,25 @@ export function WaterTrackerPage() {
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={weeklyChart}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                   <XAxis
                     dataKey="date"
                     tickFormatter={formatShortDate}
-                    tick={{ fontSize: 11, fill: '#6A766F' }}
+                    tick={{ fontSize: 11, fill: '#7D5E6D' }}
                   />
-                  <YAxis tick={{ fontSize: 11, fill: '#6A766F' }} width={46} />
+                  <YAxis tick={{ fontSize: 11, fill: '#7D5E6D' }} width={46} />
                   <Tooltip
                     formatter={(v: any) => [`${v} ml`, 'Water']}
                     labelFormatter={(l: any) => formatDisplayDate(String(l))}
                   />
                   <ReferenceLine
                     y={targetMl}
-                    stroke="#3D6B57"
+                    stroke="#BE4B76"
                     strokeDasharray="4 4"
                   />
                   <Bar
                     dataKey="total_ml"
-                    fill="#4A8594"
+                    fill="#5E8CA6"
                     radius={[6, 6, 0, 0]}
                   />
                 </BarChart>
@@ -301,25 +301,25 @@ export function WaterTrackerPage() {
           </Card>
 
           <Card>
-            <h2 className="text-base font-semibold text-[#1D2420] mb-3">
+            <h2 className="text-base font-semibold text-[#291A21] mb-3">
               Entries for {date} ({entries.length})
             </h2>
             {entries.length === 0 ? (
-              <p className="text-sm text-[#7D8982]">
+              <p className="text-sm text-[#967986]">
                 No water logged for {date} yet.
               </p>
             ) : (
-              <div className="divide-y divide-[#F0F2EC]">
+              <div className="divide-y divide-[#F6E9EE]">
                 {entries.map((entry) => (
                   <div
                     key={entry.id}
                     className="flex items-center justify-between py-2.5"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-[#1D2420] tabular-nums">
+                      <p className="text-sm font-semibold text-[#291A21] tabular-nums">
                         {entry.amount_ml} ml
                       </p>
-                      <p className="text-xs text-[#6A766F]">
+                      <p className="text-xs text-[#7D5E6D]">
                         {new Date(entry.logged_at).toLocaleTimeString([], {
                           hour: '2-digit',
                           minute: '2-digit',
@@ -336,14 +336,14 @@ export function WaterTrackerPage() {
                           setEditDate(entry.log_date);
                           setEditNotes(entry.notes || '');
                         }}
-                        className="rounded-lg p-1.5 text-[#5A655E] hover:bg-[#EFF2EB] cursor-pointer"
+                        className="rounded-lg p-1.5 text-[#6E5260] hover:bg-[#F9EDF1] cursor-pointer"
                       >
                         <Edit3 className="h-4 w-4" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(entry)}
-                        className="rounded-lg p-1.5 text-[#5A655E] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                        className="rounded-lg p-1.5 text-[#6E5260] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -358,15 +358,15 @@ export function WaterTrackerPage() {
 
       {/* Recent Water History */}
       <Card>
-        <h2 className="text-base font-semibold text-[#1D2420] mb-3">
+        <h2 className="text-base font-semibold text-[#291A21] mb-3">
           Recent Water History
         </h2>
         {history.length === 0 ? (
-          <p className="text-sm text-[#7D8982]">No water history recorded yet.</p>
+          <p className="text-sm text-[#967986]">No water history recorded yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E3E7DE] text-xs uppercase text-[#6A766F]">
+              <thead className="border-b border-[#EEDCE3] text-xs uppercase text-[#7D5E6D]">
                 <tr>
                   <th className="py-2 pr-4">Date</th>
                   <th className="py-2 pr-4">Amount</th>
@@ -374,16 +374,16 @@ export function WaterTrackerPage() {
                   <th className="py-2 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F0F2EC]">
+              <tbody className="divide-y divide-[#F6E9EE]">
                 {history.slice(0, 20).map((item) => (
                   <tr key={item.id}>
-                    <td className="py-2.5 pr-4 text-xs text-[#5A655E]">
+                    <td className="py-2.5 pr-4 text-xs text-[#6E5260]">
                       {item.log_date}
                     </td>
                     <td className="py-2.5 pr-4 font-semibold tabular-nums">
                       {item.amount_ml} ml
                     </td>
-                    <td className="py-2.5 pr-4 text-xs text-[#6A766F]">
+                    <td className="py-2.5 pr-4 text-xs text-[#7D5E6D]">
                       {item.notes || '—'}
                     </td>
                     <td className="py-2.5 text-right">

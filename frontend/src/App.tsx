@@ -19,7 +19,7 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F6F7F3] flex items-center justify-center">
+      <div className="min-h-screen bg-[#FDF6F8] flex items-center justify-center">
         <PageLoader label="Loading MyFit..." />
       </div>
     );

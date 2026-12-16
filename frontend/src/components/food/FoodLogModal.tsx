@@ -173,14 +173,14 @@ export function FoodLogModal({
         maxWidth="max-w-2xl"
       >
         <div className="mb-4 flex items-center justify-between gap-2">
-          <div className="inline-flex rounded-xl bg-[#EFF2EB] p-1">
+          <div className="inline-flex rounded-xl bg-[#F9EDF1] p-1">
             <button
               type="button"
               onClick={() => setEntryMode('database')}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
                 entryMode === 'database'
-                  ? 'bg-white text-[#1D2420] shadow-xs'
-                  : 'text-[#5A655E]'
+                  ? 'bg-white text-[#291A21] shadow-xs'
+                  : 'text-[#6E5260]'
               }`}
             >
               Search Database
@@ -190,8 +190,8 @@ export function FoodLogModal({
               onClick={() => setEntryMode('manual')}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
                 entryMode === 'manual'
-                  ? 'bg-white text-[#1D2420] shadow-xs'
-                  : 'text-[#5A655E]'
+                  ? 'bg-white text-[#291A21] shadow-xs'
+                  : 'text-[#6E5260]'
               }`}
             >
               Manual Quick Entry
@@ -212,19 +212,19 @@ export function FoodLogModal({
           {entryMode === 'database' ? (
             <>
               <div className="relative">
-                <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#7D8982]" />
+                <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#967986]" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search besan, paneer, tofu, soya, dal, jowar roti, yogurt..."
-                  className="w-full rounded-xl border border-[#DCE0D6] bg-white pl-10 pr-4 py-2 text-sm focus:border-[#3D6B57] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E9D2DB] bg-white pl-10 pr-4 py-2 text-sm focus:border-[#BE4B76] focus:outline-none"
                 />
               </div>
 
-              <div className="max-h-52 overflow-y-auto rounded-xl border border-[#E3E7DE] divide-y divide-[#EEF0EA]">
+              <div className="max-h-52 overflow-y-auto rounded-xl border border-[#EEDCE3] divide-y divide-[#F5E8ED]">
                 {filteredFoods.length === 0 ? (
-                  <p className="p-4 text-center text-sm text-[#7D8982]">
+                  <p className="p-4 text-center text-sm text-[#967986]">
                     No matching foods. Try adding a custom/package-label food.
                   </p>
                 ) : (
@@ -240,12 +240,12 @@ export function FoodLogModal({
                           setMeasurementType(food.measurement_type);
                         }}
                         className={`flex items-center justify-between gap-3 px-3.5 py-2.5 cursor-pointer transition-colors ${
-                          isSelected ? 'bg-[#E8F0EC]' : 'hover:bg-[#FAFBF8]'
+                          isSelected ? 'bg-[#FBEAF0]' : 'hover:bg-[#FFF9FB]'
                         }`}
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-sm font-medium text-[#1D2420] truncate">
+                            <span className="text-sm font-medium text-[#291A21] truncate">
                               {food.name}
                             </span>
                             <Badge tone={food.is_estimated ? 'amber' : 'neutral'}>
@@ -255,7 +255,7 @@ export function FoodLogModal({
                               <Badge tone="amber">Est.</Badge>
                             )}
                           </div>
-                          <p className="text-xs text-[#6A766F] tabular-nums mt-0.5">
+                          <p className="text-xs text-[#7D5E6D] tabular-nums mt-0.5">
                             Per {food.reference_grams}g: {food.calories} kcal •{' '}
                             {food.protein_g}g P • {food.carbs_g}g C •{' '}
                             {food.fat_g}g F • {food.fibre_g}g Fib
@@ -272,12 +272,12 @@ export function FoodLogModal({
                               className={`h-4 w-4 ${
                                 food.is_favorite
                                   ? 'fill-amber-400 text-amber-500'
-                                  : 'text-[#96A29B]'
+                                  : 'text-[#AE929E]'
                               }`}
                             />
                           </button>
                           {isSelected && (
-                            <Check className="h-4 w-4 text-[#3D6B57]" />
+                            <Check className="h-4 w-4 text-[#BE4B76]" />
                           )}
                         </div>
                       </div>
@@ -287,7 +287,7 @@ export function FoodLogModal({
               </div>
             </>
           ) : (
-            <div className="space-y-3 rounded-xl border border-[#E3E7DE] bg-[#FAFBF8] p-4">
+            <div className="space-y-3 rounded-xl border border-[#EEDCE3] bg-[#FFF9FB] p-4">
               <Input
                 label="Food Name"
                 value={manualName}
@@ -349,7 +349,7 @@ export function FoodLogModal({
                   onChange={(e) => setManualSugar(e.target.value)}
                 />
               </div>
-              <label className="flex items-center gap-2 text-xs text-[#5A655E] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[#6E5260] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={manualEstimated}
@@ -395,16 +395,16 @@ export function FoodLogModal({
           </div>
 
           {entryMode === 'database' && selectedFood && previewMacros && (
-            <div className="rounded-xl border border-[#C8DDD2] bg-[#EFF6F2] p-3.5">
+            <div className="rounded-xl border border-[#EBBDD0] bg-[#FDF0F5] p-3.5">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <p className="text-sm font-semibold text-[#1F4032]">
+                <p className="text-sm font-semibold text-[#6E2140]">
                   {selectedFood.name} — {quantityG} g ({measurementType})
                 </p>
                 {selectedFood.is_estimated && (
                   <Badge tone="amber">Estimated values</Badge>
                 )}
               </div>
-              <p className="mt-1 text-xs text-[#2D5242] tabular-nums">
+              <p className="mt-1 text-xs text-[#6E2140] tabular-nums">
                 {previewMacros.calories} kcal • {previewMacros.protein_g} g
                 Protein • {previewMacros.carbs_g} g Carbs •{' '}
                 {previewMacros.fat_g} g Fat • {previewMacros.fibre_g} g Fibre

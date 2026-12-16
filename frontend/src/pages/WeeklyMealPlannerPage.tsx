@@ -554,10 +554,10 @@ export function WeeklyMealPlannerPage() {
       {/* Header & Plan Actions */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1D2420]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#291A21]">
             My Weekly Meal Planner
           </h1>
-          <p className="text-sm text-[#6A766F]">
+          <p className="text-sm text-[#7D5E6D]">
             Plan every week independently. Older plans are always preserved in
             history.
           </p>
@@ -642,9 +642,9 @@ export function WeeklyMealPlannerPage() {
             </div>
 
             {/* Mode Switcher */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#EEF0EA]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#F5E8ED]">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wide text-[#5A655E]">
+                <span className="text-xs font-semibold uppercase tracking-wide text-[#6E5260]">
                   Planning Mode:
                 </span>
                 <button
@@ -652,8 +652,8 @@ export function WeeklyMealPlannerPage() {
                   onClick={() => handleSwitchMode('same_every_day')}
                   className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold border cursor-pointer transition-colors ${
                     activePlan.mode === 'same_every_day'
-                      ? 'border-[#3D6B57] bg-[#E8F0EC] text-[#284D3D]'
-                      : 'border-[#DCE0D6] bg-white text-[#5A655E] hover:bg-[#F5F7F3]'
+                      ? 'border-[#BE4B76] bg-[#FBEAF0] text-[#7C2748]'
+                      : 'border-[#E9D2DB] bg-white text-[#6E5260] hover:bg-[#FAF0F4]'
                   }`}
                 >
                   Mode A: Apply Meals to All Seven Days
@@ -663,15 +663,15 @@ export function WeeklyMealPlannerPage() {
                   onClick={() => handleSwitchMode('custom_days')}
                   className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold border cursor-pointer transition-colors ${
                     activePlan.mode === 'custom_days'
-                      ? 'border-[#3D6B57] bg-[#E8F0EC] text-[#284D3D]'
-                      : 'border-[#DCE0D6] bg-white text-[#5A655E] hover:bg-[#F5F7F3]'
+                      ? 'border-[#BE4B76] bg-[#FBEAF0] text-[#7C2748]'
+                      : 'border-[#E9D2DB] bg-white text-[#6E5260] hover:bg-[#FAF0F4]'
                   }`}
                 >
                   Mode B: Customise Individual Days
                 </button>
               </div>
 
-              <span className="text-xs text-[#6A766F]">
+              <span className="text-xs text-[#7D5E6D]">
                 Week starting <strong>{activePlan.week_start_date}</strong>
               </span>
             </div>
@@ -681,12 +681,12 @@ export function WeeklyMealPlannerPage() {
           <Card className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-semibold text-[#1D2420]">
+                <h2 className="text-base font-semibold text-[#291A21]">
                   Weekly Nutrition Summary
                 </h2>
-                <p className="text-xs text-[#6A766F]">
+                <p className="text-xs text-[#7D5E6D]">
                   Total weekly calories:{' '}
-                  <strong className="text-[#1D2420] tabular-nums">
+                  <strong className="text-[#291A21] tabular-nums">
                     {Math.round(
                       activePlan.summary.total_weekly.calories
                     ).toLocaleString()}{' '}
@@ -735,14 +735,14 @@ export function WeeklyMealPlannerPage() {
               ].map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-xl border border-[#EEF0EA] bg-[#FAFBF8] p-3"
+                  className="rounded-xl border border-[#F5E8ED] bg-[#FFF9FB] p-3"
                 >
-                  <p className="text-[11px] font-medium text-[#6A766F]">
+                  <p className="text-[11px] font-medium text-[#7D5E6D]">
                     {m.label}
                   </p>
-                  <p className="mt-1 text-base font-bold text-[#1D2420] tabular-nums">
+                  <p className="mt-1 text-base font-bold text-[#291A21] tabular-nums">
                     {m.val}{' '}
-                    <span className="text-[11px] font-normal text-[#7D8982]">
+                    <span className="text-[11px] font-normal text-[#967986]">
                       / {m.target} {m.unit}
                     </span>
                   </p>
@@ -774,9 +774,9 @@ export function WeeklyMealPlannerPage() {
 
             {/* Vegetarian Protein Additions (Optional, never auto-modified) */}
             {activePlan.summary.protein_suggestions.length > 0 && (
-              <div className="rounded-xl border border-[#C8DDD2] bg-[#F1F7F4] p-4 space-y-2.5">
+              <div className="rounded-xl border border-[#EBBDD0] bg-[#FDF1F5] p-4 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-[#1F4032]">
+                  <p className="text-xs font-semibold text-[#6E2140]">
                     Optional Vegetarian Protein Additions (we never modify your
                     meal quantities without permission)
                   </p>
@@ -785,13 +785,13 @@ export function WeeklyMealPlannerPage() {
                   {activePlan.summary.protein_suggestions.map((sug) => (
                     <div
                       key={sug.name}
-                      className="rounded-xl border border-[#D4E4DC] bg-white p-3 flex flex-col justify-between gap-2"
+                      className="rounded-xl border border-[#F0CAD8] bg-white p-3 flex flex-col justify-between gap-2"
                     >
                       <div>
-                        <p className="text-xs font-semibold text-[#1D2420]">
+                        <p className="text-xs font-semibold text-[#291A21]">
                           +{sug.quantity_g}g {sug.name}
                         </p>
-                        <p className="text-[11px] text-[#3D6B57] mt-0.5">
+                        <p className="text-[11px] text-[#BE4B76] mt-0.5">
                           {sug.reason} • {Math.round(sug.calories)} kcal
                         </p>
                       </div>
@@ -823,17 +823,17 @@ export function WeeklyMealPlannerPage() {
                     onClick={() => setSelectedDay(d.day_of_week)}
                     className={`rounded-xl border p-2.5 text-left cursor-pointer transition-colors ${
                       selectedDay === d.day_of_week
-                        ? 'border-[#3D6B57] bg-[#E8F0EC]'
-                        : 'border-[#E3E7DE] bg-white hover:bg-[#FAFBF8]'
+                        ? 'border-[#BE4B76] bg-[#FBEAF0]'
+                        : 'border-[#EEDCE3] bg-white hover:bg-[#FFF9FB]'
                     }`}
                   >
-                    <p className="text-xs font-semibold text-[#1D2420]">
+                    <p className="text-xs font-semibold text-[#291A21]">
                       {d.day_label.slice(0, 3)}
                     </p>
-                    <p className="text-xs font-bold text-[#3D6B57] tabular-nums mt-0.5">
+                    <p className="text-xs font-bold text-[#BE4B76] tabular-nums mt-0.5">
                       {Math.round(d.totals.calories)} kcal
                     </p>
-                    <p className="text-[11px] text-[#6A766F] tabular-nums">
+                    <p className="text-[11px] text-[#7D5E6D] tabular-nums">
                       {d.totals.protein_g.toFixed(0)}g P
                     </p>
                   </button>
@@ -845,7 +845,7 @@ export function WeeklyMealPlannerPage() {
           {/* Day Header (Mode B) */}
           {activePlan.mode === 'custom_days' && (
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold text-[#1D2420]">
+              <h2 className="text-lg font-semibold text-[#291A21]">
                 {DAY_OPTIONS[selectedDay - 1]?.label} Menu
               </h2>
               <Button
@@ -871,12 +871,12 @@ export function WeeklyMealPlannerPage() {
               );
               return (
                 <Card key={slot} className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#EEF0EA] pb-3">
+                  <div className="flex items-center justify-between border-b border-[#F5E8ED] pb-3">
                     <div>
-                      <h3 className="text-base font-semibold text-[#1D2420]">
+                      <h3 className="text-base font-semibold text-[#291A21]">
                         {MEAL_TYPE_LABELS[slot]}
                       </h3>
-                      <p className="text-xs text-[#6A766F]">
+                      <p className="text-xs text-[#7D5E6D]">
                         {activePlan.mode === 'same_every_day'
                           ? 'Applied to Monday – Sunday'
                           : DAY_OPTIONS[selectedDay - 1]?.label}
@@ -893,7 +893,7 @@ export function WeeklyMealPlannerPage() {
                   </div>
 
                   {slotMeals.length === 0 ? (
-                    <p className="py-4 text-sm text-[#86928B]">
+                    <p className="py-4 text-sm text-[#9E828E]">
                       No meal planned for {MEAL_TYPE_LABELS[slot].toLowerCase()}{' '}
                       yet.
                     </p>
@@ -902,14 +902,14 @@ export function WeeklyMealPlannerPage() {
                       {slotMeals.map((meal) => (
                         <div
                           key={meal.id}
-                          className="rounded-xl border border-[#E3E7DE] bg-[#FAFBF8] p-4 space-y-3"
+                          className="rounded-xl border border-[#EEDCE3] bg-[#FFF9FB] p-4 space-y-3"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <h4 className="font-semibold text-sm text-[#1D2420]">
+                              <h4 className="font-semibold text-sm text-[#291A21]">
                                 {meal.meal_name}
                               </h4>
-                              <p className="text-xs text-[#3D6B57] font-medium tabular-nums mt-0.5">
+                              <p className="text-xs text-[#BE4B76] font-medium tabular-nums mt-0.5">
                                 {Math.round(meal.totals.calories)} kcal •{' '}
                                 {meal.totals.protein_g.toFixed(1)}g P •{' '}
                                 {meal.totals.carbs_g.toFixed(1)}g C •{' '}
@@ -921,7 +921,7 @@ export function WeeklyMealPlannerPage() {
                               <button
                                 type="button"
                                 onClick={() => openEditMealModal(meal)}
-                                className="rounded-lg p-1.5 text-[#5A655E] hover:bg-white cursor-pointer"
+                                className="rounded-lg p-1.5 text-[#6E5260] hover:bg-white cursor-pointer"
                                 title="Edit meal details"
                               >
                                 <Edit3 className="h-3.5 w-3.5" />
@@ -929,7 +929,7 @@ export function WeeklyMealPlannerPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteMeal(meal)}
-                                className="rounded-lg p-1.5 text-[#5A655E] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                                className="rounded-lg p-1.5 text-[#6E5260] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                                 title="Delete meal"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
@@ -939,17 +939,17 @@ export function WeeklyMealPlannerPage() {
 
                           {/* Food Items List */}
                           {meal.items.length > 0 ? (
-                            <div className="divide-y divide-[#EAEDE5] rounded-lg border border-[#E6E9E1] bg-white px-3">
+                            <div className="divide-y divide-[#F5E7EC] rounded-lg border border-[#F2E2E8] bg-white px-3">
                               {meal.items.map((item) => (
                                 <div
                                   key={item.id}
                                   className="flex items-center justify-between gap-2 py-2 text-xs"
                                 >
                                   <div className="min-w-0">
-                                    <p className="font-medium text-[#1D2420] truncate">
+                                    <p className="font-medium text-[#291A21] truncate">
                                       {item.food_name}
                                     </p>
-                                    <p className="text-[#6A766F] tabular-nums">
+                                    <p className="text-[#7D5E6D] tabular-nums">
                                       {item.quantity_g} g ({item.measurement_type})
                                       {' • '}
                                       {Math.round(item.calories)} kcal •{' '}
@@ -962,7 +962,7 @@ export function WeeklyMealPlannerPage() {
                                       onClick={() =>
                                         openEditItemModal(meal, item)
                                       }
-                                      className="rounded p-1 text-[#5A655E] hover:bg-[#EFF2EB] cursor-pointer"
+                                      className="rounded p-1 text-[#6E5260] hover:bg-[#F9EDF1] cursor-pointer"
                                       title="Edit or replace food item"
                                     >
                                       <Edit3 className="h-3.5 w-3.5" />
@@ -972,7 +972,7 @@ export function WeeklyMealPlannerPage() {
                                       onClick={() =>
                                         handleDeleteItem(meal, item)
                                       }
-                                      className="rounded p-1 text-[#5A655E] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                                      className="rounded p-1 text-[#6E5260] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                                       title="Remove food item"
                                     >
                                       <Trash2 className="h-3.5 w-3.5" />
@@ -982,19 +982,19 @@ export function WeeklyMealPlannerPage() {
                               ))}
                             </div>
                           ) : (
-                            <p className="text-xs text-[#7D8982] italic">
+                            <p className="text-xs text-[#967986] italic">
                               No ingredients added yet.
                             </p>
                           )}
 
                           {meal.cooking_instructions && (
-                            <p className="text-xs text-[#5A655E] bg-white rounded-lg px-3 py-2 border border-[#EAEDE5]">
+                            <p className="text-xs text-[#6E5260] bg-white rounded-lg px-3 py-2 border border-[#F5E7EC]">
                               <strong>Instructions:</strong>{' '}
                               {meal.cooking_instructions}
                             </p>
                           )}
                           {meal.notes && (
-                            <p className="text-xs text-[#7D8982] italic">
+                            <p className="text-xs text-[#967986] italic">
                               Note: {meal.notes}
                             </p>
                           )}
@@ -1098,7 +1098,7 @@ export function WeeklyMealPlannerPage() {
         maxWidth="max-w-2xl"
       >
         {plans.length === 0 ? (
-          <p className="text-sm text-[#6A766F]">No weekly plans saved yet.</p>
+          <p className="text-sm text-[#7D5E6D]">No weekly plans saved yet.</p>
         ) : (
           <div className="space-y-3">
             {plans.map((p) => (
@@ -1106,13 +1106,13 @@ export function WeeklyMealPlannerPage() {
                 key={p.id}
                 className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                   p.id === activePlan?.id
-                    ? 'border-[#3D6B57] bg-[#F2F7F4]'
-                    : 'border-[#E3E7DE] bg-white'
+                    ? 'border-[#BE4B76] bg-[#FCF0F4]'
+                    : 'border-[#EEDCE3] bg-white'
                 }`}
               >
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-semibold text-sm text-[#1D2420]">
+                    <span className="font-semibold text-sm text-[#291A21]">
                       {p.title}
                     </span>
                     {p.is_active && <Badge tone="sage">Active</Badge>}
@@ -1120,7 +1120,7 @@ export function WeeklyMealPlannerPage() {
                       {p.mode === 'same_every_day' ? 'Same Daily' : 'Custom Days'}
                     </Badge>
                   </div>
-                  <p className="text-xs text-[#6A766F] mt-1 tabular-nums">
+                  <p className="text-xs text-[#7D5E6D] mt-1 tabular-nums">
                     Week of {p.week_start_date} • Avg{' '}
                     {Math.round(p.summary.average_daily.calories)} kcal/day •{' '}
                     {p.summary.average_daily.protein_g.toFixed(1)}g P/day
@@ -1147,7 +1147,7 @@ export function WeeklyMealPlannerPage() {
                   <button
                     type="button"
                     onClick={() => handleDeletePreviousPlan(p)}
-                    className="rounded-lg p-1.5 text-[#6A766F] hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                    className="rounded-lg p-1.5 text-[#7D5E6D] hover:bg-red-50 hover:text-red-600 cursor-pointer"
                     title="Delete plan"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -1228,17 +1228,17 @@ export function WeeklyMealPlannerPage() {
       >
         <form onSubmit={handleSaveFoodItem} className="space-y-4">
           <div className="relative">
-            <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#7D8982]" />
+            <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#967986]" />
             <input
               type="text"
               value={itemSearch}
               onChange={(e) => setItemSearch(e.target.value)}
               placeholder="Search Indian veg database or your custom foods..."
-              className="w-full rounded-xl border border-[#DCE0D6] bg-white pl-10 pr-4 py-2 text-sm focus:border-[#3D6B57] focus:outline-none"
+              className="w-full rounded-xl border border-[#E9D2DB] bg-white pl-10 pr-4 py-2 text-sm focus:border-[#BE4B76] focus:outline-none"
             />
           </div>
 
-          <div className="max-h-52 overflow-y-auto rounded-xl border border-[#E3E7DE] divide-y divide-[#EEF0EA]">
+          <div className="max-h-52 overflow-y-auto rounded-xl border border-[#EEDCE3] divide-y divide-[#F5E8ED]">
             {filteredFoods.map((food) => {
               const isSelected =
                 selectedFood?.id === food.id && selectedFood?.kind === food.kind;
@@ -1250,22 +1250,22 @@ export function WeeklyMealPlannerPage() {
                     setItemMeasure(food.measurement_type);
                   }}
                   className={`flex items-center justify-between px-3.5 py-2 cursor-pointer ${
-                    isSelected ? 'bg-[#E8F0EC]' : 'hover:bg-[#FAFBF8]'
+                    isSelected ? 'bg-[#FBEAF0]' : 'hover:bg-[#FFF9FB]'
                   }`}
                 >
                   <div>
-                    <p className="text-sm font-medium text-[#1D2420]">
+                    <p className="text-sm font-medium text-[#291A21]">
                       {food.name}{' '}
-                      <span className="text-xs text-[#6A766F]">
+                      <span className="text-xs text-[#7D5E6D]">
                         ({food.measurement_type})
                       </span>
                     </p>
-                    <p className="text-xs text-[#6A766F] tabular-nums">
+                    <p className="text-xs text-[#7D5E6D] tabular-nums">
                       Per {food.reference_grams}g: {food.calories} kcal •{' '}
                       {food.protein_g}g P
                     </p>
                   </div>
-                  {isSelected && <Check className="h-4 w-4 text-[#3D6B57]" />}
+                  {isSelected && <Check className="h-4 w-4 text-[#BE4B76]" />}
                 </div>
               );
             })}
@@ -1327,8 +1327,8 @@ export function WeeklyMealPlannerPage() {
                   key={d.day}
                   className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium cursor-pointer ${
                     checked
-                      ? 'border-[#3D6B57] bg-[#E8F0EC] text-[#284D3D]'
-                      : 'border-[#DCE0D6] bg-white'
+                      ? 'border-[#BE4B76] bg-[#FBEAF0] text-[#7C2748]'
+                      : 'border-[#E9D2DB] bg-white'
                   }`}
                 >
                   <input
@@ -1347,7 +1347,7 @@ export function WeeklyMealPlannerPage() {
               );
             })}
           </div>
-          <label className="flex items-center gap-2 text-xs text-[#5A655E] cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-[#6E5260] cursor-pointer">
             <input
               type="checkbox"
               checked={copyReplace}
@@ -1387,7 +1387,7 @@ export function WeeklyMealPlannerPage() {
         {loadingReplacements ? (
           <PageLoader label="Finding vegetarian alternatives matching your preferences..." />
         ) : replacements.length === 0 ? (
-          <p className="text-sm text-[#6A766F]">
+          <p className="text-sm text-[#7D5E6D]">
             No alternatives available for your current food exclusions. You can
             also save custom meal templates in Food Tracker.
           </p>
@@ -1396,18 +1396,18 @@ export function WeeklyMealPlannerPage() {
             {replacements.map((opt) => (
               <div
                 key={opt.id}
-                className="rounded-xl border border-[#E3E7DE] bg-[#FAFBF8] p-4 space-y-2.5"
+                className="rounded-xl border border-[#EEDCE3] bg-[#FFF9FB] p-4 space-y-2.5"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-[#3D6B57]" />
-                      <h4 className="font-semibold text-sm text-[#1D2420]">
+                      <Sparkles className="h-4 w-4 text-[#BE4B76]" />
+                      <h4 className="font-semibold text-sm text-[#291A21]">
                         {opt.meal_name}
                       </h4>
                       <Badge tone="neutral">{opt.source}</Badge>
                     </div>
-                    <p className="text-xs text-[#6A766F] mt-0.5">
+                    <p className="text-xs text-[#7D5E6D] mt-0.5">
                       {opt.description}
                     </p>
                   </div>
@@ -1419,7 +1419,7 @@ export function WeeklyMealPlannerPage() {
                   </Button>
                 </div>
 
-                <div className="flex flex-wrap gap-3 text-xs font-medium text-[#2D5242] tabular-nums">
+                <div className="flex flex-wrap gap-3 text-xs font-medium text-[#6E2140] tabular-nums">
                   <span>{Math.round(opt.totals.calories)} kcal</span>
                   <span>{opt.totals.protein_g.toFixed(1)}g Protein</span>
                   <span>{opt.totals.carbs_g.toFixed(1)}g Carbs</span>
@@ -1427,7 +1427,7 @@ export function WeeklyMealPlannerPage() {
                   <span>{opt.totals.fibre_g.toFixed(1)}g Fibre</span>
                 </div>
 
-                <p className="text-xs text-[#5A655E]">
+                <p className="text-xs text-[#6E5260]">
                   Ingredients:{' '}
                   {opt.items
                     .map((i) => `${i.food_name} (${i.quantity_g}g)`)

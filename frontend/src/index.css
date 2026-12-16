@@ -2,16 +2,16 @@
 
 @layer base {
   :root {
-    --bg-canvas: #f6f7f3;
+    --bg-canvas: #fdf6f8;
     --bg-surface: #ffffff;
-    --bg-subtle: #eff2eb;
-    --border-soft: #e3e7de;
-    --text-primary: #1d2420;
-    --text-secondary: #5a655e;
-    --text-muted: #7d8982;
-    --accent-sage: #3d6b57;
-    --accent-sage-hover: #315746;
-    --accent-sage-soft: #e8f0ec;
+    --bg-subtle: #f9edf1;
+    --border-soft: #eedce3;
+    --text-primary: #291a21;
+    --text-secondary: #6e5260;
+    --text-muted: #967986;
+    --accent-sage: #be4b76;
+    --accent-sage-hover: #a33b62;
+    --accent-sage-soft: #fbeaf0;
   }
 
   body {

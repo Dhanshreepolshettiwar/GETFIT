@@ -53,23 +53,23 @@ export function ProgressAnalyticsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1D2420]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#291A21]">
             Progress & Analytics
           </h1>
-          <p className="text-sm text-[#6A766F]">
+          <p className="text-sm text-[#7D5E6D]">
             Long-term trends across nutrition, hydration, steps, workouts,
             habits, and body weight.
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl bg-[#E9ECE4] p-1 self-start">
+        <div className="inline-flex rounded-xl bg-[#F5E6EC] p-1 self-start">
           <button
             type="button"
             onClick={() => setRange('weekly')}
             className={`rounded-lg px-4 py-1.5 text-sm font-medium cursor-pointer ${
               range === 'weekly'
-                ? 'bg-white text-[#1D2420] shadow-xs'
-                : 'text-[#5A655E]'
+                ? 'bg-white text-[#291A21] shadow-xs'
+                : 'text-[#6E5260]'
             }`}
           >
             Weekly (7 Days)
@@ -79,8 +79,8 @@ export function ProgressAnalyticsPage() {
             onClick={() => setRange('monthly')}
             className={`rounded-lg px-4 py-1.5 text-sm font-medium cursor-pointer ${
               range === 'monthly'
-                ? 'bg-white text-[#1D2420] shadow-xs'
-                : 'text-[#5A655E]'
+                ? 'bg-white text-[#291A21] shadow-xs'
+                : 'text-[#6E5260]'
             }`}
           >
             Monthly (30 Days)
@@ -89,7 +89,7 @@ export function ProgressAnalyticsPage() {
       </div>
 
       {/* Responsible note */}
-      <div className="flex items-start gap-2.5 rounded-2xl border border-[#D4E1D9] bg-[#F1F6F3] px-4 py-3 text-xs text-[#2D5242]">
+      <div className="flex items-start gap-2.5 rounded-2xl border border-[#F0CAD8] bg-[#FDF1F5] px-4 py-3 text-xs text-[#6E2140]">
         <Info className="h-4 w-4 shrink-0 mt-0.5" />
         <span>
           Trends reflect logged inputs and weekly averages. Single-day calorie
@@ -136,13 +136,13 @@ export function ProgressAnalyticsPage() {
           },
         ].map((k) => (
           <Card key={k.label} className="p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6A766F]">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#7D5E6D]">
               {k.label}
             </p>
-            <p className="mt-1 text-lg font-bold text-[#1D2420] tabular-nums">
+            <p className="mt-1 text-lg font-bold text-[#291A21] tabular-nums">
               {k.val}
             </p>
-            <p className="text-xs text-[#7D8982] mt-0.5">{k.sub}</p>
+            <p className="text-xs text-[#967986] mt-0.5">{k.sub}</p>
           </Card>
         ))}
       </div>
@@ -151,29 +151,29 @@ export function ProgressAnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Weight Trend + Weekly Averages */}
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420]">
+          <h2 className="text-base font-semibold text-[#291A21]">
             Weight Trend
           </h2>
-          <p className="text-xs text-[#6A766F] mb-4">
+          <p className="text-xs text-[#7D5E6D] mb-4">
             Logged weigh-ins (kg)
           </p>
           {data.weight_trend.length === 0 ? (
-            <div className="h-56 flex items-center justify-center text-sm text-[#7D8982]">
+            <div className="h-56 flex items-center justify-center text-sm text-[#967986]">
               No weigh-ins in this window yet.
             </div>
           ) : (
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={data.weight_trend}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                   <XAxis
                     dataKey="date"
                     tickFormatter={formatShortDate}
-                    tick={{ fontSize: 11, fill: '#6A766F' }}
+                    tick={{ fontSize: 11, fill: '#7D5E6D' }}
                   />
                   <YAxis
                     domain={['dataMin - 1', 'dataMax + 1']}
-                    tick={{ fontSize: 11, fill: '#6A766F' }}
+                    tick={{ fontSize: 11, fill: '#7D5E6D' }}
                     width={42}
                   />
                   <Tooltip
@@ -183,9 +183,9 @@ export function ProgressAnalyticsPage() {
                   <Area
                     type="monotone"
                     dataKey="weight_kg"
-                    stroke="#3D6B57"
+                    stroke="#BE4B76"
                     strokeWidth={2.5}
-                    fill="#3D6B57"
+                    fill="#BE4B76"
                     fillOpacity={0.15}
                   />
                 </AreaChart>
@@ -196,29 +196,29 @@ export function ProgressAnalyticsPage() {
 
         {/* Weekly Average Weight */}
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420]">
+          <h2 className="text-base font-semibold text-[#291A21]">
             Weekly Average Weight
           </h2>
-          <p className="text-xs text-[#6A766F] mb-4">
+          <p className="text-xs text-[#7D5E6D] mb-4">
             Smoothed week-over-week progress
           </p>
           {data.weekly_weight_averages.length === 0 ? (
-            <div className="h-56 flex items-center justify-center text-sm text-[#7D8982]">
+            <div className="h-56 flex items-center justify-center text-sm text-[#967986]">
               Log weights to compute weekly averages.
             </div>
           ) : (
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.weekly_weight_averages}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                   <XAxis
                     dataKey="week_start"
                     tickFormatter={formatShortDate}
-                    tick={{ fontSize: 11, fill: '#6A766F' }}
+                    tick={{ fontSize: 11, fill: '#7D5E6D' }}
                   />
                   <YAxis
                     domain={['dataMin - 1', 'dataMax + 1']}
-                    tick={{ fontSize: 11, fill: '#6A766F' }}
+                    tick={{ fontSize: 11, fill: '#7D5E6D' }}
                     width={42}
                   />
                   <Tooltip
@@ -227,7 +227,7 @@ export function ProgressAnalyticsPage() {
                   <Line
                     type="monotone"
                     dataKey="avg_weight_kg"
-                    stroke="#2B5342"
+                    stroke="#7C2748"
                     strokeWidth={2.5}
                     dot={{ r: 4 }}
                   />
@@ -239,22 +239,22 @@ export function ProgressAnalyticsPage() {
 
         {/* Planned vs Actual Calories */}
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420]">
+          <h2 className="text-base font-semibold text-[#291A21]">
             Planned vs Actual Calorie Intake
           </h2>
-          <p className="text-xs text-[#6A766F] mb-4">
+          <p className="text-xs text-[#7D5E6D] mb-4">
             Comparing active weekly meal plan against actual logged foods
           </p>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.planned_vs_actual_days}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                 <XAxis
                   dataKey="date"
                   tickFormatter={formatShortDate}
-                  tick={{ fontSize: 11, fill: '#6A766F' }}
+                  tick={{ fontSize: 11, fill: '#7D5E6D' }}
                 />
-                <YAxis tick={{ fontSize: 11, fill: '#6A766F' }} width={44} />
+                <YAxis tick={{ fontSize: 11, fill: '#7D5E6D' }} width={44} />
                 <Tooltip
                   labelFormatter={(l: any) => formatDisplayDate(String(l))}
                 />
@@ -262,13 +262,13 @@ export function ProgressAnalyticsPage() {
                 <Bar
                   dataKey="planned_calories"
                   name="Planned kcal"
-                  fill="#C4D8CE"
+                  fill="#F2C8D7"
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   dataKey="actual_calories"
                   name="Actual kcal"
-                  fill="#3D6B57"
+                  fill="#BE4B76"
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>
@@ -278,20 +278,20 @@ export function ProgressAnalyticsPage() {
 
         {/* Protein Trend (Planned vs Actual) */}
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420]">
+          <h2 className="text-base font-semibold text-[#291A21]">
             Protein Intake Trend (Planned vs Actual)
           </h2>
-          <p className="text-xs text-[#6A766F] mb-4">Daily grams of protein</p>
+          <p className="text-xs text-[#7D5E6D] mb-4">Daily grams of protein</p>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data.planned_vs_actual_days}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                 <XAxis
                   dataKey="date"
                   tickFormatter={formatShortDate}
-                  tick={{ fontSize: 11, fill: '#6A766F' }}
+                  tick={{ fontSize: 11, fill: '#7D5E6D' }}
                 />
-                <YAxis tick={{ fontSize: 11, fill: '#6A766F' }} width={40} />
+                <YAxis tick={{ fontSize: 11, fill: '#7D5E6D' }} width={40} />
                 <Tooltip
                   labelFormatter={(l: any) => formatDisplayDate(String(l))}
                 />
@@ -300,7 +300,7 @@ export function ProgressAnalyticsPage() {
                   type="monotone"
                   dataKey="planned_protein_g"
                   name="Planned (g)"
-                  stroke="#9AB9AA"
+                  stroke="#E6A1BA"
                   strokeDasharray="4 4"
                   strokeWidth={2}
                 />
@@ -308,7 +308,7 @@ export function ProgressAnalyticsPage() {
                   type="monotone"
                   dataKey="actual_protein_g"
                   name="Actual (g)"
-                  stroke="#3D6B57"
+                  stroke="#BE4B76"
                   strokeWidth={2.5}
                 />
               </LineChart>
@@ -318,27 +318,27 @@ export function ProgressAnalyticsPage() {
 
         {/* Water Intake Trend */}
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420]">
+          <h2 className="text-base font-semibold text-[#291A21]">
             Water Intake Trend
           </h2>
-          <p className="text-xs text-[#6A766F] mb-4">Daily hydration (ml)</p>
+          <p className="text-xs text-[#7D5E6D] mb-4">Daily hydration (ml)</p>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.daily_series}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                 <XAxis
                   dataKey="date"
                   tickFormatter={formatShortDate}
-                  tick={{ fontSize: 11, fill: '#6A766F' }}
+                  tick={{ fontSize: 11, fill: '#7D5E6D' }}
                 />
-                <YAxis tick={{ fontSize: 11, fill: '#6A766F' }} width={46} />
+                <YAxis tick={{ fontSize: 11, fill: '#7D5E6D' }} width={46} />
                 <Tooltip
                   labelFormatter={(l: any) => formatDisplayDate(String(l))}
                 />
                 <Bar
                   dataKey="water_ml"
                   name="Water (ml)"
-                  fill="#4A8594"
+                  fill="#5E8CA6"
                   radius={[6, 6, 0, 0]}
                 />
               </BarChart>
@@ -348,31 +348,31 @@ export function ProgressAnalyticsPage() {
 
         {/* Steps & Habit Completion */}
         <Card>
-          <h2 className="text-base font-semibold text-[#1D2420]">
+          <h2 className="text-base font-semibold text-[#291A21]">
             Steps & Habit Completion
           </h2>
-          <p className="text-xs text-[#6A766F] mb-4">
+          <p className="text-xs text-[#7D5E6D] mb-4">
             Daily step count and habit consistency %
           </p>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.daily_series}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#EEF0EA" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F5E8ED" />
                 <XAxis
                   dataKey="date"
                   tickFormatter={formatShortDate}
-                  tick={{ fontSize: 11, fill: '#6A766F' }}
+                  tick={{ fontSize: 11, fill: '#7D5E6D' }}
                 />
                 <YAxis
                   yAxisId="steps"
-                  tick={{ fontSize: 11, fill: '#6A766F' }}
+                  tick={{ fontSize: 11, fill: '#7D5E6D' }}
                   width={46}
                 />
                 <YAxis
                   yAxisId="hab"
                   orientation="right"
                   domain={[0, 100]}
-                  tick={{ fontSize: 11, fill: '#6A766F' }}
+                  tick={{ fontSize: 11, fill: '#7D5E6D' }}
                   width={36}
                 />
                 <Tooltip
@@ -383,14 +383,14 @@ export function ProgressAnalyticsPage() {
                   yAxisId="steps"
                   dataKey="steps"
                   name="Steps"
-                  fill="#3D6B57"
+                  fill="#BE4B76"
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   yAxisId="hab"
                   dataKey="habit_completion_pct"
                   name="Habits %"
-                  fill="#C99A5B"
+                  fill="#D99387"
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>
