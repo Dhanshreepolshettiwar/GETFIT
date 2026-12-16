@@ -1,0 +1,29 @@
+databases:
+  - name: myfit-db
+    plan: free
+    databaseName: myfit
+    user: myfit_user
+
+services:
+  - type: web
+    name: myfit-wellness-tracker
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm run db:migrate && npm run db:seed && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: myfit-db
+          property: connectionString
+      - key: DATABASE_SSL
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ALLOW_PUBLIC_REGISTRATION
+        value: "false"
+      - key: SESSION_TTL_DAYS
+        value: "30"
