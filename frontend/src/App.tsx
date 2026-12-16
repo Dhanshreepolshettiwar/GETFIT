@@ -7,14 +7,12 @@ import { DashboardPage } from './pages/DashboardPage';
 import { FoodTrackerPage } from './pages/FoodTrackerPage';
 import { WeeklyMealPlannerPage } from './pages/WeeklyMealPlannerPage';
 import { GroceryListPage } from './pages/GroceryListPage';
-
-function ComingSoon({ title }: { title: string }) {
-  return (
-    <div className="rounded-2xl border border-[#E3E7DE] bg-white p-8">
-      <h1 className="text-xl font-semibold text-[#1D2420]">{title}</h1>
-    </div>
-  );
-}
+import { WaterTrackerPage } from './pages/WaterTrackerPage';
+import { WorkoutPlannerPage } from './pages/WorkoutPlannerPage';
+import { WeightMeasurementsPage } from './pages/WeightMeasurementsPage';
+import { ProgressAnalyticsPage } from './pages/ProgressAnalyticsPage';
+import { HabitsPage } from './pages/HabitsPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -42,21 +40,12 @@ export default function App() {
         <Route path="/food" element={<FoodTrackerPage />} />
         <Route path="/meal-planner" element={<WeeklyMealPlannerPage />} />
         <Route path="/groceries" element={<GroceryListPage />} />
-        <Route path="/water" element={<ComingSoon title="Water Tracker" />} />
-        <Route
-          path="/workouts"
-          element={<ComingSoon title="Workout Planner" />}
-        />
-        <Route
-          path="/weight"
-          element={<ComingSoon title="Weight & Measurements" />}
-        />
-        <Route
-          path="/analytics"
-          element={<ComingSoon title="Progress & Analytics" />}
-        />
-        <Route path="/habits" element={<ComingSoon title="Habits" />} />
-        <Route path="/settings" element={<ComingSoon title="Settings" />} />
+        <Route path="/water" element={<WaterTrackerPage />} />
+        <Route path="/workouts" element={<WorkoutPlannerPage />} />
+        <Route path="/weight" element={<WeightMeasurementsPage />} />
+        <Route path="/analytics" element={<ProgressAnalyticsPage />} />
+        <Route path="/habits" element={<HabitsPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
