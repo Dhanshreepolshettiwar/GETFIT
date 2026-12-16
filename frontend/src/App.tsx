@@ -3,6 +3,8 @@ import { useAuth } from './hooks/useAuth';
 import { AppShell } from './components/layout/AppShell';
 import { PageLoader } from './components/ui';
 import { LoginPage } from './pages/LoginPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { FoodTrackerPage } from './pages/FoodTrackerPage';
 
 function ComingSoon({ title }: { title: string }) {
   return (
@@ -34,8 +36,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<AppShell />}>
-        <Route path="/" element={<ComingSoon title="Dashboard" />} />
-        <Route path="/food" element={<ComingSoon title="Food Tracker" />} />
+        <Route path="/" element={<DashboardPage />} />
+        <Route path="/food" element={<FoodTrackerPage />} />
         <Route
           path="/meal-planner"
           element={<ComingSoon title="My Weekly Meal Planner" />}
